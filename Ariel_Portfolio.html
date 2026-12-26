@@ -3,349 +3,530 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ariel Dadji, maps, surveys and IT labs</title>
-<meta name="description" content="Maps and surveys I made in Cameroon, and the Windows Server lab I run at home in Abbotsford, BC.">
-<meta property="og:title" content="Ariel Dadji, maps, surveys and IT labs">
-<meta property="og:description" content="Maps and surveys I made in Cameroon, and the Windows Server lab I run at home in Abbotsford, BC.">
+<title>Ariel Dadji, GIS, web and IT portfolio</title>
+<meta name="description" content="GIS maps and land surveys from Cameroon, websites, data work and a Windows Server lab, by Ariel Dadji in Abbotsford, BC.">
+<meta property="og:title" content="Ariel Dadji, GIS, web and IT portfolio">
+<meta property="og:description" content="GIS maps and land surveys from Cameroon, websites, data work and a Windows Server lab.">
 <meta property="og:image" content="https://arieldadji.github.io/Ariel_Portfolio/assets/watersheds-wide.jpg">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b2f3f">
+<link rel="preload" href="assets/layer-flood.webp" as="image">
 <style>
 @font-face{font-family:Barlow;src:url(assets/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Barlow;src:url(assets/barlow-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:Barlow;src:url(assets/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Barlow Semi Condensed";src:url(assets/barlow-semi-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--ink:#15191c;--soft:#4b555c;--line:#c9d0d4;--river:#0a56a3;--road:#b0122b;--basin:#e4f5f8;--gut:clamp(18px,4vw,56px)}
+:root{--deep:#0b2f3f;--deep2:#134457;--deepline:#2b5c70;--deeptext:#c9dde4;--sun:#f3e24a;--mist:#ecf3f5;--line:#cfdce0;--ink:#10212a;--soft:#495c66;--river:#0a5aa8;--road:#c8102e;--gut:clamp(18px,4.4vw,64px);--head:"Barlow Semi Condensed",Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{font:400 18px/1.55 Barlow,Arial,sans-serif;color:var(--ink);background:#fff}
-h1,h2,h3{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
-h2{font-size:clamp(30px,3.6vw,44px)}
-h3{font-size:clamp(24px,2.3vw,30px)}
-p{max-width:62ch}
-p+p{margin-top:.8em}
-b{font-weight:600}
-a{color:var(--river);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--road)}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,4.7vw,66px);letter-spacing:-.012em}
+h2{font-size:clamp(28px,3.1vw,42px);letter-spacing:-.006em}
+h3{font-size:clamp(21px,1.8vw,26px);line-height:1.18}
+p{max-width:60ch}p+p{margin-top:.8em}
+a{color:var(--river);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+img,svg{display:block;max-width:100%}img{height:auto}
+button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--river);outline-offset:3px}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--gut)}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.deep :focus-visible,header :focus-visible{outline-color:var(--sun)}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:20}
 
-header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink)}
-.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-block:13px}
-.name{font:600 22px/1.2 "Barlow Semi Condensed",Arial,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
-.top nav{display:flex;gap:clamp(14px,2.4vw,30px)}
-.top nav a{color:var(--ink);text-decoration:none;padding-block:3px}
-.top nav a:hover{color:var(--road)}
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;view-transition-name:top}
+.top .wrap{display:flex;align-items:stretch;justify-content:space-between;min-height:68px}
+.name{display:flex;align-items:center;font:600 23px/1 var(--head);color:#fff;text-decoration:none;white-space:nowrap}
+.top nav{display:flex}
+.top nav a{display:flex;align-items:center;padding:0 clamp(10px,1.35vw,20px);color:var(--deeptext);text-decoration:none;position:relative}
+.top nav a:last-child{padding-right:0}
+.top nav a:hover{color:#fff}
+.top nav a[aria-current]{color:#fff;font-weight:600}
+.top nav a[aria-current]::after{content:"";position:absolute;left:clamp(10px,1.35vw,20px);right:clamp(10px,1.35vw,20px);bottom:0;height:4px;background:var(--sun)}
+.top nav a:last-child[aria-current]::after{right:0}
+#menu{display:none;align-self:center;background:none;border:1px solid var(--deepline);color:#fff;padding:8px 16px;border-radius:4px;cursor:pointer}
 
-.intro{padding-block:clamp(34px,5vw,68px) clamp(24px,3vw,40px)}
-.intro h1{font-size:clamp(34px,4.6vw,60px);max-width:23em}
-.intro p{margin-top:18px;font-size:clamp(18px,1.5vw,21px);max-width:58ch}
-.lead-map{border-block:2px solid var(--ink)}
-.lead-map button{display:block;width:100%}
-.lead-map img{width:100%;height:clamp(300px,40vw,620px);object-fit:cover;object-position:30% 50%}
-.cap{color:var(--soft);font-size:16px;line-height:1.45;max-width:78ch}
-.lead-map+.wrap .cap{padding-top:12px}
+/* views */
+.view{display:none}.view.on{display:block}
+main:focus{outline:0}
+.deep{background:var(--deep);color:#fff}
+.deep p{color:var(--deeptext)}
+.deep a{color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.solid,.deep .btn.solid{background:var(--sun);color:var(--deep)}
+.btn.solid:hover{background:#fff}
+.deep .btn.line{border-color:#6f97a7}.deep .btn.line:hover{border-color:#fff;background:var(--deep2)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+section{padding-block:clamp(52px,6.4vw,100px)}
+.mist{background:var(--mist)}
+.headband{padding-block:clamp(40px,5vw,76px)}
+.headband p{margin-top:16px;font-size:clamp(18px,1.45vw,21px);max-width:56ch}
 
-button.map{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%;font:inherit;color:inherit;text-align:left}
-.sheet{border:1px solid var(--ink);background:#fff}
+/* home hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;padding-block:clamp(28px,3.4vw,52px)}
+.hero .lede{margin-top:22px;font-size:clamp(18px,1.5vw,21px);max-width:46ch}
+.layers{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:8px clamp(14px,2vw,32px);align-items:center}
+.stage{position:relative;aspect-ratio:900/1186;max-height:min(74vh,700px);width:100%;justify-self:end}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .55s}
+.stage img.on{opacity:1}
+.tabs{display:grid}
+.tabs button{background:none;border:0;border-left:3px solid var(--deepline);text-align:left;padding:11px 0 11px 16px;color:var(--deeptext);cursor:pointer}
+.tabs button:hover{color:#fff;border-color:#8fb4c2}
+.tabs button[aria-pressed=true]{color:#fff;font-weight:600;border-color:var(--sun)}
+.lcap{grid-column:1/-1;min-height:3.1em;font-size:16.5px;line-height:1.5;max-width:none}
+.lcap b{color:#fff}
 
-section{padding-block:clamp(56px,7vw,104px)}
-.work{display:grid;gap:clamp(56px,7vw,104px)}
-.item{display:grid;gap:22px clamp(24px,4vw,64px);align-items:start}
-.item .where{color:var(--soft);margin:6px 0 14px}
-.item .go{margin-top:16px}
-.flood{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
-.roads{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
-.water{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.two{grid-template-columns:1fr 1fr}
-.two>div>button{margin-bottom:18px}
+/* tiles */
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;margin-bottom:clamp(24px,2.6vw,40px)}
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,2.4vw,38px)}
+.tile{color:inherit;text-decoration:none;display:block}
+.tile .ph{overflow:hidden;background:var(--mist);border:1px solid var(--line)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.035)}
+.tile h3{margin-top:16px}
+.tile:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.meta{color:var(--soft);margin-top:4px;font-size:17px}
+.t8{grid-column:span 8}.t4{grid-column:span 4}.t6{grid-column:span 6}
+.t8 .ph{height:clamp(260px,36vw,520px)}.t4 .ph{height:clamp(240px,36vw,520px)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,88px);align-items:center}
+.split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.split.top{align-items:start}.split h2+p{margin-top:16px}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,5vw,88px);align-items:center;margin-top:22px}.duo .cmp{margin:0}.duo ol{margin-top:14px}
+.more{margin-top:20px;font-weight:600}
+.frame{border:1px solid var(--line);background:#fff;width:100%}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,64px)}
+.three>div{border-top:3px solid var(--ink);padding-top:16px}
+.three p{margin-top:8px}
 
-.lab{background:var(--basin)}
-.labgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,80px);margin-top:26px;align-items:start}
-.log{list-style:none;padding:0;margin-top:26px}
-.log li{display:grid;grid-template-columns:7.2ch 1fr;gap:16px;padding:12px 0;border-top:1px solid #a9c4cb}
-.log time,.log .next{font-weight:600}
-.log .next{color:var(--road)}
+/* locator */
+.loc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(28px,4.6vw,80px);align-items:start}
+.cm{position:sticky;top:92px;background:var(--mist);border:1px solid var(--line)}
+.cm svg{width:100%;height:auto;max-height:calc(100vh - 124px)}
+.cm .nb{fill:#dfe9ec;stroke:#fff;stroke-width:1.4}
+.cm .land{fill:#fff;stroke:#7d97a2;stroke-width:1.3}
+.cm text{font:400 17px Barlow,Arial,sans-serif;fill:var(--soft)}
+.cm .far{fill:#8aa0a9;font-size:16px}
+.pin{cursor:pointer}
+.pin circle{fill:var(--river);stroke:#fff;stroke-width:3;transition:r .2s,fill .2s}
+.pin .hit{fill:transparent;stroke:none}
+.pin.on circle:not(.hit),.pin:hover circle:not(.hit),.pin:focus-visible circle:not(.hit){fill:var(--road);r:13px}
+.rows a{display:grid;grid-template-columns:minmax(120px,250px) 1fr;gap:clamp(16px,2vw,32px);align-items:center;color:inherit;text-decoration:none;padding:22px 0;border-top:1px solid var(--line)}
+.rows a:first-child{border-top:0;padding-top:0}
+.rows .ph{aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line);background:#fff}
+.rows img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.rows a:hover img,.rows a.on img{transform:scale(1.05)}
+.rows a:hover h2,.rows a.on h2{color:var(--road)}
+.rows h2{font-size:clamp(22px,2vw,29px)}
+.rows p{margin-top:8px}
+
+/* lab */
+.steps{display:grid}
+.step{display:grid;grid-template-columns:130px minmax(0,5fr) minmax(0,7fr);gap:14px clamp(20px,3.4vw,56px);padding-block:clamp(28px,3.4vw,52px);border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step time,.step .when{font:600 clamp(24px,2.1vw,30px)/1.1 var(--head);color:var(--river)}
+.step .when{color:var(--road)}
+.step h2{font-size:clamp(23px,2.1vw,30px)}
+.step p{margin-top:8px}
 .shots{display:grid;gap:18px}
-.shots .cap{margin-top:7px;color:#36444b}
-.also{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(28px,5vw,80px);margin-top:clamp(44px,5vw,72px);padding-top:clamp(30px,4vw,48px);border-top:2px solid var(--ink)}
-.also h3{margin-bottom:10px}
-.also button{margin-top:18px}
-
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(28px,5vw,80px)}
-.about h2{margin-bottom:18px}
-dl{display:grid;grid-template-columns:minmax(120px,11ch) 1fr;border-top:2px solid var(--ink)}
-dt,dd{padding:13px 0;border-bottom:1px solid var(--line)}
-dt{font-weight:600;padding-right:18px}
-.tools{margin-top:44px}
-
-.contact{border-top:2px solid var(--ink);padding-block:clamp(44px,5vw,72px)}
-.contact h2{margin-bottom:14px}
-.mail{font:600 clamp(24px,3.4vw,42px)/1.2 "Barlow Semi Condensed",Arial,sans-serif;overflow-wrap:anywhere}
-.contact p+p{margin-top:16px}
-
-#detail{display:none;padding-block:28px clamp(56px,7vw,104px)}
-body.is-detail #detail{display:block}
-body.is-detail #home{display:none}
-#detail h1{font-size:clamp(32px,4.2vw,54px);max-width:22ch;margin:22px 0 8px}
-#detail .where{color:var(--soft);margin-bottom:18px}
-#detail h2{font-size:clamp(24px,2.4vw,32px);margin:clamp(40px,5vw,64px) 0 10px}
-#detail ol{padding-left:1.2em;max-width:62ch;margin-top:12px}
-#detail li{margin-bottom:6px}
-.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(16px,2.4vw,36px);margin-top:22px;align-items:start}
-.maps figure.wide{grid-column:1/-1}
 figcaption{color:var(--soft);font-size:16px;line-height:1.4;margin-top:8px}
-.used{margin-top:16px;color:var(--soft)}
 
+/* skills */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pick button{background:none;border:1px solid #6f97a7;color:#fff;border-radius:4px;padding:9px 18px;cursor:pointer}
+.pick button:hover{background:var(--deep2)}
+.pick button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff;font-weight:600}
+.group{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:18px clamp(28px,5vw,88px);padding-block:clamp(36px,4vw,64px);border-top:1px solid var(--line)}
+.group:first-child{border-top:0}
+.group[hidden]{display:none}
+.group>div p{margin-top:10px;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:13px 0;border-bottom:1px solid var(--line);font-weight:400}
+tr:first-child>*{border-top:2px solid var(--ink)}
+th{font-weight:600;width:38%;padding-right:24px}
+.facts th{width:170px}
+
+/* contact */
+.contact{min-height:calc(100vh - 68px);display:flex;align-items:center}
+.contact .wrap{width:100%;padding-block:56px}
+.mail{display:inline-block;margin-top:26px;font:600 clamp(26px,5vw,72px)/1.05 var(--head);overflow-wrap:anywhere;text-decoration-color:var(--sun);text-decoration-thickness:4px;text-underline-offset:.16em}
+.contact dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,72px)}
+.contact dt{color:var(--deeptext);grid-row:1}.contact dd{grid-row:2;font-size:20px}
+
+/* project page */
+.crumb{display:inline-block;margin-bottom:22px}
+.info{display:flex;flex-wrap:wrap;gap:14px clamp(28px,4vw,64px);margin-top:30px}
+.info dt{color:var(--deeptext);font-size:16px}.info dd{font-weight:600;max-width:38ch}
+.body{padding-block:clamp(36px,4.4vw,68px)}
+.body>div>h2{margin:clamp(44px,5vw,76px) 0 12px}
+.body ol{padding-left:1.2em;max-width:60ch}.body li{margin-bottom:6px}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(18px,2.6vw,40px);margin-top:22px;align-items:start}
+.maps .wide{grid-column:1/-1}
+button.map{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%;text-align:left}
+.cmp{position:relative;max-width:760px;aspect-ratio:900/1186;background:var(--deep);margin-top:22px;overflow:hidden;--x:50%}
+.cmp img{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain}
+.cmp .b{clip-path:inset(0 0 0 calc((var(--x) - 3%)/.94))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--sun);pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:var(--sun)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp:focus-within{outline:3px solid var(--river);outline-offset:3px}
+.cmp span{position:absolute;top:16px;color:#fff;font:600 24px var(--head);pointer-events:none}
+.cmp span:first-of-type{left:18px}.cmp span:last-of-type{right:18px}
+.next{border-top:1px solid var(--line);padding-block:30px}
+.next a{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;color:inherit;text-decoration:none}
+.next b{font:600 clamp(24px,2.6vw,36px)/1.1 var(--head)}
+.next a:hover b{color:var(--road)}
+
+footer{background:var(--deep);color:var(--deeptext);padding-block:26px;font-size:16.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:#fff}
+body.at-contact footer{display:none}
+
+/* viewer */
 dialog{border:0;padding:0;background:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
-dialog::backdrop{background:#fff}
-.vtop{position:sticky;top:0;left:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--gut);background:#fff;border-bottom:1px solid var(--ink);width:100vw}
-.vtop p{font-size:16px;line-height:1.35}
-.vtop button{font:600 17px Barlow,Arial,sans-serif;background:var(--ink);color:#fff;border:0;padding:9px 18px;cursor:pointer;flex:none}
-.vtop button:hover{background:var(--road)}
+.vtop{position:sticky;top:0;left:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--gut);background:var(--deep);color:#fff;width:100vw}
+.vtop p{font-size:16.5px;line-height:1.35}
+.vtop button{font-weight:600;background:var(--sun);color:var(--deep);border:0;border-radius:4px;padding:9px 18px;cursor:pointer;flex:none}
 #vimg{margin:0 auto;padding:14px;max-width:100%;max-height:calc(100dvh - 62px);object-fit:contain;cursor:zoom-in}
 #vimg.big{max-width:none;max-height:none;cursor:zoom-out}
 
-@media(max-width:860px){
+::view-transition-old(root){animation:out .16s ease-in both}
+::view-transition-new(root){animation:in .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes out{to{opacity:0}}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+
+@media(max-width:1020px){
+ #menu{display:block}
+ .top nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--deep);border-top:1px solid var(--deepline);padding:8px var(--gut) 22px}
+ .top.open nav{display:flex}
+ .top nav a,.top nav a:last-child{padding:13px 0;font-size:21px;border-bottom:1px solid var(--deepline)}
+ .top nav a[aria-current]::after{display:none}
+ .top nav a[aria-current]{color:var(--sun)}
+ .hero .wrap,.split,.split.flip,.loc,.group,.duo{grid-template-columns:minmax(0,1fr)}
+ .cm{position:static}.cm svg{max-height:620px}
+ .stage{max-height:none}
+ .step{grid-template-columns:110px minmax(0,1fr)}.step .shots{grid-column:2}
+}
+@media(max-width:700px){
  body{font-size:17px}
- .flood,.roads,.water,.two,.labgrid,.also,.about,.maps{grid-template-columns:minmax(0,1fr)}
- .item .pic{order:-1}
- .two{gap:56px}
+ .t8,.t4,.t6{grid-column:1/-1}.t8 .ph,.t4 .ph{height:270px}
+ .layers{grid-template-columns:minmax(0,1fr)}
+ .tabs{display:flex;flex-wrap:wrap;gap:0 18px}.tabs button{border-left:0;border-bottom:3px solid transparent;padding:9px 0}
+ .three,.maps{grid-template-columns:minmax(0,1fr)}
+ .step{grid-template-columns:minmax(0,1fr)}.step .shots{grid-column:1}
+ .rows a{grid-template-columns:minmax(0,1fr)}
+ .contact dl{grid-template-columns:1fr;gap:2px}.contact dt{grid-row:auto;margin-top:14px}.contact dd{grid-row:auto}
+ table,tbody,tr,td,th{display:block;width:auto}
+ th,.facts th{width:auto;border-bottom:0;padding:13px 0 0}td{padding:2px 0 13px}
+ tr:first-child>td{border-top:0}
 }
-@media(max-width:560px){
- .top .wrap{flex-wrap:wrap;padding-block:10px}
- .top nav{gap:20px}
- html{scroll-padding-top:96px}
- dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:2px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#projects">Skip to projects</a>
-
-<header class="top"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="wrap">
   <a class="name" href="#home">Ariel Dadji</a>
-  <nav aria-label="Main">
-    <a href="#projects">Maps</a>
-    <a href="#lab">IT lab</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#projects">Maps</a><a href="#lab">IT lab</a><a href="#web">Web</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
-<main id="home">
-  <div class="wrap intro">
-    <h1>I made maps and land surveys in Cameroon.<br>Now I study IT in Abbotsford, BC.</h1>
-    <p>These are real maps from my thesis and from the jobs I did between 2022 and 2024. Further down is the Windows Server lab I run at home.</p>
-  </div>
-  <div class="lead-map"><button class="map" data-full="assets/watersheds.jpg" data-cap="Watersheds, streams and planned road, Cameroon"><img src="assets/watersheds-wide.jpg" width="1530" height="640" alt="Map of a planned road in red crossing blue streams and coloured watersheds, with green points where a crossing is proposed"></button></div>
-  <div class="wrap"><p class="cap">A planned road in Cameroon and the 24 watersheds it crosses. I drew the streams from SRTM elevation data. The green points are where I proposed a new bridge or culvert. <a href="#project-kribi">More about this map</a></p></div>
+<main id="main" tabindex="-1">
 
-  <section id="projects"><div class="wrap work">
-
-    <article class="item flood">
-      <div class="pic"><button class="map" data-full="assets/flood-2025.jpg" data-cap="Flood susceptibility, Western Highlands of Cameroon, 2025"><img class="sheet" src="assets/flood-2025.jpg" width="1500" height="2121" loading="lazy" alt="Flood susceptibility map of the Western Highlands of Cameroon in 2025, from green for low to red for high"></button></div>
-      <div>
-        <h2>Where heavy rain floods the Western Highlands</h2>
-        <p class="where">Thesis, ENSTP Yaoundé</p>
-        <p>Bamenda, Bafoussam and Santchou flood again and again. For my thesis I tested whether the shape of the land is enough to show where it will happen.</p>
-        <p>I worked from Sentinel-1 radar images and four measures of the terrain: wetness, stream power, slope and drainage density. Then I weighted them and combined them in ArcGIS Pro.</p>
-        <p class="go"><a href="#project-thesis">See all the thesis maps</a></p>
-      </div>
-    </article>
-
-    <article class="item roads">
-      <div>
-        <h2>Where roads cross boundaries in the North Region</h2>
-        <p class="where">MINCAF, Garoua, 2024</p>
-        <p>The land registry needed to know every point where a road crosses a department or subdivision boundary, so that field teams could go and place markers.</p>
-        <p>I numbered each crossing and gave its coordinates. The Regional Delegate approved the maps.</p>
-        <p class="go"><a href="#project-mincaf">See the four maps</a></p>
-      </div>
-      <div class="pic pair">
-        <button class="map" data-full="assets/benoue.jpg" data-cap="Bénoué department, roads and boundaries"><img class="sheet" src="assets/benoue.jpg" width="989" height="1400" loading="lazy" alt="Map of the Bénoué department with its roads and subdivision boundaries"></button>
-        <button class="map" data-full="assets/pitoa.jpg" data-cap="Pitoa subdivision, with crossing coordinates"><img class="sheet" src="assets/pitoa.jpg" width="989" height="1400" loading="lazy" alt="Map of the Pitoa subdivision with a table of crossing coordinates"></button>
-      </div>
-    </article>
-
-    <article class="item water">
-      <div class="pic"><button class="map" data-full="assets/water-tower.jpg" data-cap="Water tower site, Bazzoma, 500 m²"><img class="sheet" src="assets/water-tower.jpg" width="1488" height="2105" loading="lazy" alt="Survey plan of a water tower site with contour lines, corner points and coordinates"></button></div>
-      <div>
-        <h2>Drinking water for rural villages</h2>
-        <p class="where">INGEO, April to September 2024, for an African Development Bank project</p>
-        <p>I supervised a team of 10 surveyors on small water networks in several regions. We surveyed pipe routes, water sources and tower sites, and drew the plans the engineers worked from.</p>
-        <p>Before the field work, I used elevation data and QGIS to set the work zones and find the houses that were too close to a route.</p>
-        <p class="go"><a href="#project-ingeo">See the site plans</a></p>
-      </div>
-    </article>
-
-    <div class="item two">
-      <div>
-        <button class="map" data-full="assets/dental-makepe.jpg" data-cap="Smilers dental clinic, Makepe, Douala, April 2024"><img class="sheet" src="assets/dental-makepe.jpg" width="1600" height="1131" loading="lazy" alt="Map of dental clinics in Douala with 500 metre circles and measured distances"></button>
-        <h3>Is this dental clinic too close to the next one?</h3>
-        <p class="where">NGOMEZ Engineering, Douala, 2023 to 2024</p>
-        <p>In Cameroon a new dental practice must be at least 500 m from the others. I mapped the clinics in QGIS and measured the distances, straight and by road, for the national order of dentists.</p>
-        <p class="go"><a href="#project-ngomez">See both studies</a></p>
-      </div>
-      <div>
-        <button class="map" data-full="assets/tilde-kousseri.jpg" data-cap="Planned road from Tilde to Kousseri"><img class="sheet" src="assets/tilde-kousseri.jpg" width="1600" height="1131" loading="lazy" alt="Location map of the planned road from Tilde to Kousseri in the Far North Region"></button>
-        <h3>A new road near the Chad border</h3>
-        <p class="where">Tilde to Kousseri, Far North Region, 2024</p>
-        <p>From the office, I used terrain models to find where water would cross the planned road. The field team then checked each point and chose between a bridge, a culvert and a pipe.</p>
-        <p class="go"><a href="#project-tilde">Read how it was done</a></p>
-      </div>
-    </div>
-
-  </div></section>
-
-  <section id="lab" class="lab"><div class="wrap">
-    <h2>The lab I run at home</h2>
-    <div class="labgrid">
-      <div>
-        <p>It is a small Windows domain in VirtualBox, set up like a school. I use it to practise what an IT help desk does: create accounts, give access, unlock a user, reset a password.</p>
-        <ol class="log">
-          <li><time datetime="2026-11-26">Nov 26</time><span>Windows Server 2025 becomes a domain controller for homelab.local.</span></li>
-          <li><time datetime="2026-11-30">Nov 30</time><span>Staff and student accounts, each in the right group.</span></li>
-          <li><time datetime="2026-12-02">Dec 2</time><span>A shared folder that staff can open and students cannot. Tested with both accounts.</span></li>
-          <li><time datetime="2026-12-22">Dec 22</time><span>Passwords of 12 characters or more. The account locks after 5 wrong tries. I locked a student out on purpose, then unlocked the account.</span></li>
-          <li><span class="next">Next</span><span>A Windows 11 computer for the student, joined to the domain.</span></li>
-        </ol>
-      </div>
-      <div class="shots">
-        <figure><button class="map" data-full="assets/lab-locked.png" data-cap="Five wrong passwords, then the account is locked"><img class="sheet" src="assets/lab-locked.png" width="1046" height="706" loading="lazy" alt="Command window showing failed logins for student01, then the message that the account is locked out"></button><figcaption class="cap">Five wrong passwords, then Windows locks the account.</figcaption></figure>
-        <div class="pair">
-          <figure><button class="map" data-full="assets/lab-groups.png" data-cap="Groups in Active Directory"><img class="sheet" src="assets/lab-groups.png" width="754" height="530" loading="lazy" alt="Active Directory window with a School folder holding Staff, Students and Groups"></button><figcaption class="cap">Accounts and groups</figcaption></figure>
-          <figure><button class="map" data-full="assets/lab-permissions.png" data-cap="Permissions on the StaffOnly folder"><img class="sheet" src="assets/lab-permissions.png" width="762" height="537" loading="lazy" alt="Security settings of the StaffOnly folder, where only administrators and the staff group have access"></button><figcaption class="cap">Who can open the staff folder</figcaption></figure>
-        </div>
-      </div>
-    </div>
-    <div class="also">
-      <div>
-        <h3>Network labs</h3>
-        <p>For my networking course at UFV I build small networks in Cisco Packet Tracer: IP addressing, switches, and connecting a router to a LAN.</p>
-      </div>
-      <div>
-        <h3>Aurore, a watch catalogue</h3>
-        <p>A demo shop in French and English, with a cart and orders sent on WhatsApp. Nothing is really for sale. <a href="https://aurore-catalogue.pages.dev/" target="_blank" rel="noopener">Open the demo</a> or <a href="#project-aurore">see the screenshots</a>.</p>
-      </div>
-    </div>
-  </div></section>
-
-  <section id="about"><div class="wrap about">
+<!-- HOME -->
+<div class="view" id="v-home">
+  <div class="hero deep"><div class="wrap">
     <div>
-      <h2>About me</h2>
-      <p>I'm from Cameroon. I studied surveying and land registry in Yaoundé and worked on maps and land surveys during my studies. I moved to British Columbia in 2025 to add computing to that.</p>
-      <p>I work in English and French. I'm looking for GIS, surveying or IT support work here in the Fraser Valley, and I can move elsewhere in Canada.</p>
+      <h1>I made maps and land surveys in Cameroon. Now I study IT in Abbotsford, BC.</h1>
+      <p class="lede">I work with maps, data, websites and Windows Server. This map comes from my thesis: pick a layer to see how it was made.</p>
+      <div class="btns"><a class="btn solid" href="#projects">See the maps</a><a class="btn line" href="#contact">Contact me</a></div>
     </div>
-    <div>
-      <dl>
-        <dt>2025 to now</dt><dd><b>Computer Information Systems</b>, University of the Fraser Valley. Certificate completed in 2026, diploma in progress.</dd>
-        <dt>2019 to 2024</dt><dd><b>Engineering studies in Surveying and Land Registry</b>, National Advanced School of Public Works (ENSTP), Yaoundé. Thesis defended in November 2025.</dd>
-      </dl>
-      <dl class="tools" id="skills">
-        <dt>Maps</dt><dd>ArcGIS Pro, ArcGIS Online, QGIS, Global Mapper, Google Earth Engine</dd>
-        <dt>Images</dt><dd>ESA SNAP, Agisoft Metashape, Sentinel-1 and SRTM data</dd>
-        <dt>Field</dt><dd>GNSS, total station, topographic and cadastral surveys, AutoCAD</dd>
-        <dt>IT</dt><dd>Windows Server, Active Directory, VirtualBox, Cisco Packet Tracer</dd>
-        <dt>Code</dt><dd>SQL, Java, PHP, JavaScript, HTML and CSS</dd>
-      </dl>
+    <div class="layers">
+      <div class="stage" id="stage">
+        <img data-l="slope" src="assets/layer-slope.webp" width="900" height="1186" alt="Slope map of the Western Highlands">
+        <img data-l="wetness" src="assets/layer-wetness.webp" width="900" height="1186" alt="Wetness map of the Western Highlands">
+        <img data-l="power" src="assets/layer-power.webp" width="900" height="1186" alt="Stream power map of the Western Highlands">
+        <img data-l="drainage" src="assets/layer-drainage.webp" width="900" height="1186" alt="Drainage density map of the Western Highlands">
+        <img data-l="flood" class="on" src="assets/layer-flood.webp" width="900" height="1186" alt="Flood susceptibility map of the Western Highlands, 2025">
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Map layers">
+        <button data-l="slope">Slope</button><button data-l="wetness">Wetness</button><button data-l="power">Stream power</button><button data-l="drainage">Drainage</button><button data-l="flood" aria-pressed="true">Flood risk, 2025</button>
+      </div>
+      <p class="lcap" id="lcap" aria-live="polite"></p>
     </div>
-  </div></section>
-
-  <div class="contact" id="contact"><div class="wrap">
-    <h2>Write to me</h2>
-    <p class="mail"><a href="mailto:arielnzetam@gmail.com">arielnzetam@gmail.com</a></p>
-    <p><a href="https://www.linkedin.com/in/ariel-laurier-dadji-nzetam-94a20b1a9" target="_blank" rel="noopener">My LinkedIn</a>, where I post about the lab.</p>
   </div></div>
+
+  <section><div class="wrap">
+    <div class="shead"><h2>Some of the maps</h2><a href="#projects">All six projects</a></div>
+    <div class="tiles">
+      <a class="tile t8" href="#project-kribi"><div class="ph"><img src="assets/watersheds-wide.jpg" width="1530" height="640" alt="Planned road crossing 24 coloured watersheds" style="object-position:35% 50%"></div><h3>Bridges and culverts for a planned road</h3><p class="meta">24 watersheds, from SRTM elevation data</p></a>
+      <a class="tile t4" href="#project-ngomez"><div class="ph"><img src="assets/dental-makepe.jpg" width="1600" height="1131" loading="lazy" alt="Dental clinics in Douala with 500 metre circles" style="object-position:38% 30%"></div><h3>Is this dental clinic too close to the next one?</h3><p class="meta">Distance study in Douala</p></a>
+    </div>
+  </div></section>
+
+  <section class="mist"><div class="wrap split flip">
+    <img class="frame" src="assets/lab-locked.png" width="1030" height="706" loading="lazy" alt="Command window: five failed logins, then the account is locked out">
+    <div><h2>A Windows Server lab at home</h2><p>I run a small school network in VirtualBox: accounts, groups, a staff folder that students cannot open, and password rules. Here I locked a student out on purpose to test them.</p><p class="more"><a href="#lab">Follow the lab step by step</a></p></div>
+  </div></section>
+
+  <section><div class="wrap split">
+    <div><h2>Websites</h2><p>Aurore is a demo watch shop in French and English, with search, a cart and orders on WhatsApp. I also made sites for my courses at UFV.</p><p class="more"><a href="#web">See the web work</a></p></div>
+    <img class="frame" src="assets/aurore-home.jpg" loading="lazy" alt="Home page of the Aurore watch catalogue">
+  </div></section>
+
+  <section class="mist"><div class="wrap">
+    <div class="shead"><h2>What I can do</h2><a href="#skills">All skills, and where I used them</a></div>
+    <div class="three">
+      <div><h3>Maps and data</h3><p>ArcGIS Pro, QGIS, Global Mapper, satellite images, elevation models, SQL and Excel.</p></div>
+      <div><h3>Web</h3><p>HTML, CSS, JavaScript and PHP. Page design for phone and computer, in two languages.</p></div>
+      <div><h3>IT support</h3><p>Windows Server, Active Directory, accounts, permissions and basic networking.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- MAPS -->
+<div class="view" id="v-projects">
+  <div class="deep headband"><div class="wrap"><h1>Maps and surveys</h1><p>Six projects from my studies and my jobs in Cameroon, 2022 to 2024. Pick one in the list or on the map.</p></div></div>
+  <section><div class="wrap loc">
+    <div class="cm"><svg viewBox="0 0 620 860" role="group" aria-label="Map of Cameroon with the project sites"><path class="nb" d="M-5,19L8,11L10,10L13,10L30,12L32,13L33,14L35,15L36,16L39,18L40,19L42,19L43,20L44,21L45,23L52,29L53,29L54,30L54,30L54,29L55,29L56,29L57,29L58,29L60,29L62,30L65,32L66,34L68,37L70,38L72,40L91,45L93,46L113,48L116,48L119,47L121,47L135,49L137,48L137,48L138,48L139,47L139,46L151,32L154,30L155,29L156,29L156,29L156,29L157,28L157,28L158,26L158,25L159,24L172,16L175,15L209,8L211,8L218,7L230,8L264,8L285,14L293,17L303,23L306,25L307,26L311,27L313,27L314,27L316,26L317,25L321,27L321,27L322,28L322,28L322,28L322,28L323,28L323,28L323,27L324,27L325,28L325,28L326,29L326,28L327,29L330,29L332,29L334,29L335,30L336,30L337,29L337,29L338,25L338,24L340,24L340,24L341,23L341,23L342,21L341,21L341,19L342,18L342,17L345,15L345,14L345,15L346,15L346,14L347,14L347,13L347,12L348,13L348,13L349,14L350,14L351,14L351,12L352,12L354,11L355,10L357,8L357,7L357,7L358,7L358,8L358,8L359,8L359,7L359,7L359,6L359,6L360,5L360,5L360,5L361,5L361,5L361,5L361,4L361,4L363,2L364,1L363,1L363,0L362,0L362,0L362,-1L363,0L364,0L364,0L365,-1L367,-1L369,-1L375,-4L377,-5L378,-5L378,-5L378,-5L378,-5L378,-4L379,-4L380,-4L381,-4L381,-4L381,-3L382,-3L382,-5L383,-5L383,-5L383,-5L383,-5L384,-4L383,-4L383,-3L385,-4L387,-4L389,-5L389,-5L423,-5L423,-5L431,6L447,29L451,48L455,67L455,72L455,73L455,74L455,75L455,77L455,78L455,79L456,80L457,80L472,81L476,82L478,83L478,83L478,84L478,85L479,86L481,87L481,87L481,88L481,88L481,88L482,89L483,90L484,91L485,93L485,93L486,93L487,92L488,92L489,92L489,93L489,94L488,95L487,96L487,96L487,97L486,102L486,103L484,103L485,105L486,108L486,109L486,109L486,112L485,114L483,121L483,122L480,126L480,126L480,127L481,128L481,128L482,128L483,128L483,129L483,129L484,130L485,131L486,132L486,133L486,135L486,137L485,138L485,140L484,141L483,142L479,143L477,144L475,147L473,147L469,149L468,149L462,155L461,155L459,156L458,156L456,158L455,159L454,160L452,160L451,160L446,158L443,157L441,157L438,159L436,162L433,165L432,168L431,171L430,172L427,173L426,174L425,175L425,177L425,180L425,181L424,182L412,199L410,203L408,212L405,226L404,230L404,231L404,232L404,233L404,234L403,237L402,238L401,239L400,239L399,240L398,240L392,241L390,242L389,244L389,246L390,248L390,249L390,251L388,254L387,255L388,257L388,258L390,260L391,261L391,263L390,264L390,265L389,270L388,275L386,280L382,282L376,282L372,284L371,285L369,288L368,289L367,289L363,291L363,291L362,293L363,293L365,293L365,295L366,297L366,299L365,301L365,302L362,308L360,311L360,314L361,317L359,330L359,333L357,335L356,335L355,335L354,335L353,335L353,335L352,336L351,338L350,341L349,342L342,346L341,346L340,346L338,345L337,345L336,345L335,345L334,346L333,346L332,346L331,346L329,345L330,346L331,350L331,351L331,353L331,354L329,355L328,356L327,357L327,358L326,358L325,359L322,358L320,359L319,361L318,364L318,367L320,373L320,374L319,375L319,376L316,380L316,382L316,384L316,387L317,389L317,390L316,391L314,394L307,403L304,408L304,409L304,411L304,413L305,417L305,418L304,419L303,420L301,422L296,427L292,431L288,437L287,438L285,439L285,440L285,440L287,441L288,442L291,447L294,450L295,451L294,453L294,453L293,453L292,453L292,453L291,453L290,453L287,456L286,457L286,457L285,458L285,459L285,459L284,459L283,459L282,459L282,459L281,459L281,460L281,461L277,463L273,467L271,469L271,471L271,472L273,474L273,475L273,477L273,479L271,483L269,486L267,487L264,487L263,488L262,491L261,494L261,495L259,497L258,498L256,498L255,498L254,498L253,497L253,498L252,498L251,498L251,498L250,498L250,498L248,498L243,498L242,498L240,497L239,494L238,488L238,486L238,483L238,479L236,477L234,475L227,474L225,471L224,468L223,465L222,462L220,461L214,459L209,456L207,455L206,454L206,451L204,449L203,451L203,454L202,456L202,462L201,462L201,462L200,462L200,464L199,465L199,466L199,467L180,467L179,467L177,466L176,464L175,459L175,458L174,458L172,459L155,473L154,474L152,474L151,473L149,473L148,474L143,491L143,491L142,492L139,492L138,492L136,492L135,493L134,496L133,498L131,498L128,499L128,499L126,501L124,505L122,506L121,506L120,506L119,506L118,506L117,508L115,512L113,514L104,522L98,529L96,531L95,532L94,532L94,533L94,535L93,536L92,536L91,535L89,535L88,536L87,537L84,539L84,540L84,542L85,543L85,544L85,546L84,547L82,548L82,549L83,551L84,552L86,554L87,555L88,557L88,558L86,560L85,561L84,562L84,564L84,565L84,567L84,568L84,570L82,573L82,574L82,575L82,577L82,578L81,587L80,588L79,588L78,589L78,589L77,590L76,592L75,593L74,596L74,597L73,599L70,603L69,604L67,606L67,607L67,608L67,609L68,610L66,611L66,611L66,611L65,610L65,611L64,611L63,612L63,613L63,613L62,614L62,615L62,616L62,617L62,618L62,619L61,619L60,619L59,618L59,619L58,619L57,618L58,618L58,617L58,617L58,616L58,616L58,616L56,616L55,617L53,616L53,614L54,611L54,609L54,609L53,611L52,613L50,612L48,611L48,611L48,610L48,610L46,609L47,608L46,607L44,606L43,605L43,605L42,604L41,602L41,602L40,601L39,601L38,600L38,600L37,599L37,599L37,599L41,603L42,604L44,608L44,609L43,610L43,611L44,612L45,613L45,613L46,614L47,617L48,618L48,618L47,620L47,621L47,622L48,622L49,622L49,623L50,625L48,625L47,626L46,627L46,630L45,630L44,630L41,630L37,630L31,630L28,629L27,629L25,630L23,631L20,631L8,632L8,632L7,631L6,632L6,632L6,632L7,633L7,633L8,633L6,633L4,633L2,633L1,632L0,632L-5,632L-5,631L-5,631L-5,631L-5,630L-5,19ZM-5,634L-5,634L-4,634L-4,635L-5,636L-5,634ZM625,412L625,412L624,411L624,409L624,408L624,408L625,407L624,406L624,405L623,405L622,405L622,405L620,404L620,403L619,401L620,399L620,399L620,398L620,397L617,398L616,399L615,400L614,401L613,402L613,403L612,403L611,403L611,403L610,403L609,403L608,405L608,410L608,411L607,411L601,412L600,413L597,415L596,415L594,416L593,416L590,416L586,417L584,417L583,418L582,419L581,421L580,422L577,424L576,424L567,426L565,426L562,426L558,422L555,422L550,423L548,422L545,422L548,418L550,414L551,410L551,403L549,403L547,402L546,402L543,400L540,394L536,379L527,359L525,355L524,353L520,349L517,344L516,343L514,342L512,341L510,341L509,341L509,340L509,340L508,339L508,337L507,336L507,336L506,336L506,335L506,335L505,334L502,332L501,331L501,331L500,331L499,331L499,331L498,331L482,319L467,306L465,304L465,301L445,278L439,273L438,272L443,266L448,261L451,258L454,251L454,250L454,250L454,249L455,249L456,249L473,248L493,253L496,253L505,250L508,250L512,251L514,251L516,251L517,250L518,249L519,249L520,249L523,248L527,249L539,252L542,252L558,248L559,248L556,245L554,244L549,242L546,239L546,239L545,238L542,234L533,225L532,224L532,223L532,221L531,220L531,219L530,218L529,217L528,214L527,213L526,212L525,212L525,212L524,211L523,211L523,211L522,211L522,210L521,209L521,207L522,206L522,204L522,203L522,202L516,191L516,189L517,186L517,184L517,183L516,182L514,177L514,171L513,164L514,159L514,158L516,156L516,155L516,154L516,154L516,153L515,153L515,152L516,151L516,147L517,146L517,145L520,141L521,139L521,137L519,134L518,133L517,130L517,128L517,127L517,125L517,125L518,125L518,125L519,125L519,125L518,124L518,124L518,123L519,122L520,121L518,117L517,116L516,116L515,115L515,114L515,113L515,112L516,111L516,111L516,110L516,110L515,109L515,108L516,108L518,108L517,107L516,106L515,105L515,104L516,103L516,103L515,102L515,102L515,101L515,100L515,100L514,98L513,98L511,98L510,99L509,99L508,98L507,97L505,95L505,95L505,94L505,93L505,93L506,93L506,92L505,92L505,91L505,91L505,90L505,89L505,88L505,83L506,82L504,77L503,75L503,75L503,74L503,74L503,74L503,73L502,73L502,74L502,73L502,73L501,73L502,72L502,72L502,71L502,70L500,62L499,60L497,61L496,61L495,59L495,59L495,58L494,57L493,57L493,57L492,59L491,58L492,56L492,54L491,54L489,55L487,54L487,54L486,53L486,52L486,52L485,52L485,51L484,51L483,52L482,53L482,52L482,52L482,51L481,51L481,51L481,51L481,50L481,47L479,46L477,44L476,43L477,42L478,39L478,38L478,37L477,36L476,34L476,34L473,29L472,29L447,29L447,29L431,6L423,-5L625,-5ZM625,702L623,703L621,706L620,709L619,714L618,719L618,720L617,722L615,725L614,727L614,729L614,730L615,732L616,733L615,736L613,741L613,744L614,745L615,746L615,748L615,749L613,754L611,757L610,759L607,765L604,772L602,777L599,783L595,791L595,791L594,790L594,790L594,789L594,788L594,788L593,787L593,787L593,786L593,785L592,784L592,784L591,782L590,780L589,779L589,778L589,776L589,774L588,773L588,772L588,770L589,768L589,767L589,765L588,763L588,761L588,761L588,760L589,759L588,758L587,758L586,759L586,758L585,758L586,757L585,755L586,753L587,751L588,749L588,747L587,746L586,744L585,742L584,740L583,739L582,739L582,739L581,739L580,739L580,739L580,739L579,738L578,735L578,734L577,732L575,731L574,731L571,731L571,731L570,730L570,730L569,730L569,731L568,731L568,731L567,731L566,730L561,725L555,718L548,711L541,703L535,697L530,692L529,691L524,685L518,676L514,666L515,666L517,667L518,667L520,667L522,666L524,665L525,665L525,664L524,663L523,663L522,663L522,663L522,662L521,661L520,660L519,660L518,660L518,658L518,654L517,650L516,648L515,646L513,643L512,642L512,640L511,639L511,639L508,638L497,630L494,628L492,625L491,621L491,616L490,615L491,614L491,614L491,612L491,611L490,605L490,604L489,603L489,602L489,601L489,600L489,599L488,599L488,598L488,597L489,595L489,592L489,588L488,587L488,585L487,584L486,583L484,582L481,581L480,580L479,579L479,578L479,578L480,577L481,576L481,575L481,574L481,574L482,573L483,571L483,571L484,570L484,570L484,568L484,566L485,564L485,564L485,562L485,561L485,560L484,558L484,557L483,556L484,555L485,552L486,548L486,547L486,545L485,538L484,537L484,535L483,534L482,534L480,535L479,535L477,535L476,535L475,534L474,533L474,532L473,531L472,530L471,529L471,528L470,527L470,526L469,526L470,525L470,525L470,525L471,525L472,525L472,525L472,524L472,524L473,523L473,523L472,523L472,522L473,521L475,520L476,520L478,518L479,516L480,515L482,515L492,510L493,510L496,506L497,505L497,504L497,503L497,502L497,501L499,499L506,480L507,479L508,478L509,477L513,475L514,474L515,473L516,470L517,467L520,461L521,457L521,455L522,454L523,454L524,453L525,452L525,451L525,447L525,447L525,446L526,444L527,441L529,440L530,439L535,436L539,433L539,433L540,432L540,431L540,431L542,431L542,431L542,430L541,429L541,428L545,423L545,422L548,422L550,423L555,422L558,422L562,426L565,426L567,426L576,424L577,424L580,422L581,421L582,419L583,418L584,417L586,417L590,416L593,416L594,416L596,415L597,415L600,413L601,412L607,411L608,411L608,410L608,405L609,403L610,403L611,403L611,403L612,403L613,403L613,402L614,401L615,400L616,399L617,398L620,397L620,398L620,399L620,399L619,401L620,403L620,404L622,405L622,405L623,405L624,405L624,406L625,407L624,408L624,408L624,409L624,411L625,412L625,412L625,702ZM257,865L257,859L257,841L257,826L257,822L257,804L257,799L256,796L256,795L257,794L257,794L257,793L257,792L257,791L258,790L258,789L258,788L258,787L258,787L277,786L278,785L279,785L280,785L281,786L282,787L286,788L287,788L289,788L295,788L301,787L306,788L310,787L311,787L314,788L317,788L319,788L321,787L323,787L323,786L325,786L325,786L326,786L329,787L330,788L334,787L337,787L340,788L342,789L343,788L344,789L346,790L355,791L357,791L358,790L359,790L359,789L361,789L362,790L364,790L364,790L365,790L366,790L367,790L368,789L370,790L371,790L372,790L373,789L374,790L376,790L379,790L379,790L381,788L381,788L382,788L384,788L386,788L387,789L388,789L388,789L389,789L390,789L390,789L391,790L393,791L393,791L393,792L393,795L393,796L393,796L393,800L393,803L392,804L390,806L389,806L388,807L388,808L387,808L387,809L388,810L387,811L387,811L387,812L386,812L386,813L385,814L384,814L384,814L385,816L385,817L386,818L386,818L386,819L385,822L385,823L384,824L383,824L384,826L384,827L383,828L383,830L383,833L383,835L382,836L383,838L384,840L385,839L385,840L386,841L386,841L386,843L387,843L388,847L389,847L389,848L389,851L389,852L389,852L390,853L390,854L390,854L390,854L389,856L388,856L387,857L386,857L385,857L385,858L385,859L383,859L384,860L385,860L385,861L386,862L386,862L388,861L390,862L392,861L393,861L394,859L395,859L397,859L397,857L398,857L399,857L400,856L402,857L404,857L406,858L408,858L411,857L411,857L413,855L415,854L416,853L417,852L419,852L419,852L420,852L421,852L422,852L423,851L423,851L423,851L424,851L424,851L425,851L425,851L426,849L427,847L427,847L428,847L441,848L442,848L444,849L445,850L446,851L447,851L450,850L451,850L452,850L455,851L456,851L456,851L457,852L457,852L457,852L458,853L458,853L459,853L460,854L460,855L461,859L461,861L461,865L257,865ZM461,865L461,861L461,859L460,855L460,854L459,853L458,853L458,853L457,852L457,852L457,852L456,851L456,851L455,851L452,850L451,850L450,850L447,851L446,851L445,850L444,849L442,848L441,848L428,847L427,847L427,847L426,849L425,851L425,851L424,851L424,851L423,851L423,851L423,851L422,852L421,852L420,852L419,852L419,852L417,852L416,853L415,854L413,855L411,857L411,857L408,858L406,858L404,857L402,857L400,856L399,857L398,857L397,857L397,859L395,859L394,859L393,861L392,861L390,862L388,861L386,862L386,862L385,861L385,860L384,860L383,859L385,859L385,858L385,857L386,857L387,857L388,856L389,856L390,854L390,854L390,854L390,853L389,852L389,852L389,851L389,848L389,847L388,847L387,843L386,843L386,841L386,841L385,840L385,839L384,840L383,838L382,836L383,835L383,833L383,830L383,828L384,827L384,826L383,824L384,824L385,823L385,822L386,819L386,818L386,818L385,817L385,816L384,814L384,814L385,814L386,813L386,812L387,812L387,811L387,811L388,810L387,809L387,808L388,808L388,807L389,806L390,806L392,804L393,803L393,800L393,796L405,796L416,796L419,796L430,797L442,797L453,797L461,797L461,797L465,796L469,796L470,797L472,798L473,798L473,798L474,797L480,796L480,796L481,795L481,795L481,794L481,793L481,793L483,793L486,796L487,797L487,798L487,798L489,798L490,799L491,800L492,801L492,799L493,799L494,800L493,800L493,801L494,801L494,801L495,801L495,801L495,801L495,803L496,803L500,802L501,802L501,802L502,801L502,800L502,799L503,800L504,802L504,802L505,803L505,805L504,807L507,807L509,807L509,807L510,805L511,805L514,808L515,808L516,808L517,809L518,809L519,807L520,806L521,806L522,807L522,805L525,806L526,805L527,805L528,805L528,806L529,807L529,807L530,808L532,808L532,809L533,809L533,810L533,811L533,811L533,811L533,812L534,812L535,813L535,813L536,813L537,812L539,812L542,810L545,809L548,810L554,812L561,812L561,813L562,813L563,813L565,814L565,814L568,817L569,818L570,818L572,819L573,820L573,820L573,821L574,822L575,822L575,822L576,821L576,822L577,823L579,823L580,824L581,823L582,823L582,823L583,824L583,825L583,825L583,826L583,827L583,828L586,831L589,827L590,827L591,827L592,827L592,826L591,818L588,812L587,810L587,810L586,809L586,809L586,806L586,806L587,804L587,804L587,803L587,802L587,802L587,802L587,802L587,801L587,801L587,801L588,801L588,800L588,799L587,799L587,798L587,797L588,796L589,794L590,793L591,794L592,795L595,793L596,792L595,791L595,791L599,783L602,777L604,772L607,765L610,759L611,757L613,754L615,749L615,748L615,746L614,745L613,744L613,741L615,736L616,733L615,732L614,730L614,729L614,727L615,725L617,722L618,720L618,719L619,714L620,709L621,706L623,703L625,702L625,865ZM119,865L119,865L120,864L120,863L121,862L122,859L123,857L124,857L125,856L126,855L126,853L127,852L127,849L127,848L129,847L131,845L133,843L133,843L133,843L133,843L134,842L134,841L135,839L136,837L137,836L138,836L139,837L140,838L142,837L143,837L145,836L146,835L145,835L142,837L141,837L138,834L137,832L137,830L141,826L142,826L142,825L142,825L144,824L144,823L145,823L145,822L146,821L146,821L146,820L146,819L147,818L147,818L147,818L148,817L150,814L151,812L150,809L149,803L148,802L148,802L148,801L148,800L148,800L148,799L149,799L149,790L149,789L148,787L148,786L149,785L150,784L150,784L151,785L151,786L151,788L151,789L152,790L153,792L155,793L156,793L158,794L162,796L163,796L173,796L177,796L192,796L193,796L214,796L235,796L256,796L257,799L257,804L257,822L257,826L257,841L257,859L257,865L119,865ZM89,686L91,688L92,689L92,690L92,692L92,693L91,694L91,695L88,697L87,699L85,702L85,702L83,706L82,707L82,708L82,709L82,709L80,710L79,711L79,715L79,716L76,719L73,723L73,724L72,724L70,723L70,722L70,723L69,722L67,721L66,721L65,722L64,722L63,721L62,720L61,720L59,720L57,720L56,719L56,717L55,716L55,715L54,714L54,713L55,713L55,710L56,708L56,707L58,706L59,706L60,706L62,706L64,706L65,706L66,704L65,703L65,702L66,702L67,701L68,700L68,699L69,693L70,690L71,687L74,685L77,684L77,684L76,685L78,686L79,686L80,685L82,686L84,686L86,686L88,685L88,685L89,685ZM389,-5L389,-5L387,-4L385,-4L383,-3L383,-4L384,-4L383,-5L383,-5L389,-5ZM383,-5L382,-5L382,-3L381,-3L381,-4L381,-4L380,-4L379,-4L378,-4L378,-5L378,-5L383,-5ZM378,-5L377,-5L375,-4L369,-1L367,-1L365,-1L364,0L364,0L363,0L362,-1L362,0L362,0L363,0L363,1L364,1L363,2L361,4L361,4L361,5L361,5L361,5L360,5L360,5L360,5L359,6L359,6L359,7L359,7L359,8L358,8L358,8L358,7L357,7L357,7L357,8L355,10L354,11L352,12L351,12L351,14L350,14L349,14L348,13L348,13L347,12L347,13L347,14L346,14L346,15L345,15L345,14L345,15L342,17L342,18L341,19L341,21L342,21L341,23L341,23L340,24L340,24L338,24L338,25L337,29L337,29L336,30L335,30L334,29L332,29L330,29L327,29L326,28L326,29L325,28L325,28L324,27L323,27L323,28L323,28L322,28L322,28L322,28L322,28L321,27L321,27L317,25L316,26L314,27L313,27L311,27L307,26L306,25L303,23L293,17L285,14L264,8L230,8L218,7L211,8L209,8L175,15L172,16L159,24L158,25L158,26L157,28L157,28L156,29L156,29L156,29L155,29L154,30L151,32L139,46L139,47L138,48L137,48L137,48L135,49L121,47L119,47L116,48L113,48L93,46L91,45L72,40L70,38L68,37L66,34L65,32L62,30L60,29L58,29L57,29L56,29L55,29L54,29L54,30L54,30L53,29L52,29L45,23L44,21L43,20L42,19L40,19L39,18L36,16L35,15L33,14L32,13L30,12L13,10L10,10L8,11L-5,19L-5,-5Z"/><path class="land" d="M256,796L235,796L214,796L193,796L192,796L177,796L173,796L163,796L162,796L158,794L156,793L155,793L153,792L152,790L151,789L151,788L151,786L151,785L150,784L151,783L151,782L151,781L152,768L154,759L155,756L155,755L155,746L156,743L157,740L159,738L160,736L161,734L161,732L158,722L157,720L157,720L158,720L158,720L159,719L159,719L158,719L157,719L157,718L156,718L156,717L154,714L149,707L146,705L139,700L141,700L142,699L148,695L150,694L151,694L149,693L147,694L145,695L144,696L139,696L138,696L138,695L138,694L139,694L137,689L134,684L133,682L132,681L134,682L135,683L135,683L135,684L136,685L137,685L138,686L141,686L140,685L138,685L137,684L137,684L136,684L136,683L135,681L136,680L136,678L138,677L140,679L142,680L142,678L145,679L146,680L146,681L147,680L147,679L146,679L146,678L147,678L143,677L142,676L141,674L142,674L144,673L146,673L148,673L148,672L147,672L147,672L147,672L148,672L148,671L141,672L139,672L137,671L138,669L139,668L140,667L141,666L144,661L146,660L147,660L147,659L147,659L146,659L144,660L144,661L143,662L143,662L143,660L142,661L139,665L138,666L137,667L135,667L133,667L133,665L132,666L131,666L130,664L129,663L130,661L129,660L128,660L126,663L126,663L126,663L127,663L127,664L128,664L128,664L129,666L130,667L131,668L131,669L131,670L130,670L129,670L129,670L128,669L127,667L126,667L126,667L126,667L126,666L125,666L124,666L124,667L124,668L126,669L126,669L126,670L126,671L126,671L126,672L126,673L127,674L128,674L127,674L126,675L123,675L122,675L119,674L118,674L116,673L116,671L116,668L117,666L117,666L115,666L115,668L114,669L112,671L110,671L109,671L109,669L109,668L109,668L108,667L107,667L106,667L105,667L104,667L103,667L99,665L93,662L92,661L92,659L94,655L94,653L92,651L90,649L89,646L87,636L88,634L89,631L90,630L88,631L88,632L87,631L87,630L88,629L88,628L88,627L87,627L86,626L85,625L85,624L84,624L83,623L83,624L85,627L86,629L85,630L85,630L84,630L84,629L81,626L80,627L81,628L81,628L81,629L81,630L80,631L80,630L78,630L78,629L78,629L76,628L75,628L75,626L74,624L71,619L71,617L69,618L70,620L71,623L73,629L73,630L74,630L75,631L75,632L74,633L65,634L64,633L65,633L66,632L66,631L65,631L65,631L64,631L64,632L63,633L62,633L62,632L60,631L60,630L60,629L62,629L62,628L63,625L62,626L62,626L61,625L61,624L61,623L61,622L62,621L64,620L65,619L65,618L65,617L64,616L65,616L65,616L65,613L65,612L66,611L66,611L68,610L67,609L67,608L67,607L67,606L69,604L70,603L73,599L74,597L74,596L75,593L76,592L77,590L78,589L78,589L79,588L80,588L81,587L82,578L82,577L82,575L82,574L82,573L84,570L84,568L84,567L84,565L84,564L84,562L85,561L86,560L88,558L88,557L87,555L86,554L84,552L83,551L82,549L82,548L84,547L85,546L85,544L85,543L84,542L84,540L84,539L87,537L88,536L89,535L91,535L92,536L93,536L94,535L94,533L94,532L95,532L96,531L98,529L104,522L113,514L115,512L117,508L118,506L119,506L120,506L121,506L122,506L124,505L126,501L128,499L128,499L131,498L133,498L134,496L135,493L136,492L138,492L139,492L142,492L143,491L143,491L148,474L149,473L151,473L152,474L154,474L155,473L172,459L174,458L175,458L175,459L176,464L177,466L179,467L180,467L199,467L199,466L199,465L200,464L200,462L201,462L201,462L202,462L202,456L203,454L203,451L204,449L206,451L206,454L207,455L209,456L214,459L220,461L222,462L223,465L224,468L225,471L227,474L234,475L236,477L238,479L238,483L238,486L238,488L239,494L240,497L242,498L243,498L248,498L250,498L250,498L251,498L251,498L252,498L253,498L253,497L254,498L255,498L256,498L258,498L259,497L261,495L261,494L262,491L263,488L264,487L267,487L269,486L271,483L273,479L273,477L273,475L273,474L271,472L271,471L271,469L273,467L277,463L281,461L281,460L281,459L282,459L282,459L283,459L284,459L285,459L285,459L285,458L286,457L286,457L287,456L290,453L291,453L292,453L292,453L293,453L294,453L294,453L295,451L294,450L291,447L288,442L287,441L285,440L285,440L285,439L287,438L288,437L292,431L296,427L301,422L303,420L304,419L305,418L305,417L304,413L304,411L304,409L304,408L307,403L314,394L316,391L317,390L317,389L316,387L316,384L316,382L316,380L319,376L319,375L320,374L320,373L318,367L318,364L319,361L320,359L322,358L325,359L326,358L327,358L327,357L328,356L329,355L331,354L331,353L331,351L331,350L330,346L329,345L331,346L332,346L333,346L334,346L335,345L336,345L337,345L338,345L340,346L341,346L342,346L349,342L350,341L351,338L352,336L353,335L353,335L354,335L355,335L356,335L357,335L359,333L359,330L361,317L360,314L360,311L362,308L365,302L365,301L366,299L366,297L365,295L365,293L363,293L362,293L363,291L363,291L367,289L368,289L369,288L371,285L372,284L376,282L382,282L386,280L388,275L389,270L390,265L390,264L391,263L391,261L390,260L388,258L388,257L387,255L388,254L390,251L390,249L390,248L389,246L389,244L390,242L392,241L398,240L399,240L400,239L401,239L402,238L403,237L404,234L404,233L404,232L404,231L404,230L405,226L408,212L410,203L412,199L424,182L425,181L425,180L425,177L425,175L426,174L427,173L430,172L431,171L432,168L433,165L436,162L438,159L441,157L443,157L446,158L451,160L452,160L454,160L455,159L456,158L458,156L459,156L461,155L462,155L468,149L469,149L473,147L475,147L477,144L479,143L483,142L484,141L485,140L485,138L486,137L486,135L486,133L486,132L485,131L484,130L483,129L483,129L483,128L482,128L481,128L481,128L480,127L480,126L480,126L483,122L483,121L485,114L486,112L486,109L486,109L486,108L485,105L484,103L486,103L486,102L487,97L487,96L487,96L488,95L489,94L489,93L489,92L488,92L487,92L486,93L485,93L485,93L484,91L483,90L482,89L481,88L481,88L481,88L481,87L481,87L479,86L478,85L478,84L478,83L478,83L476,82L472,81L457,80L456,80L455,79L455,78L455,77L455,75L455,74L455,73L455,72L455,67L451,48L447,29L472,29L473,29L476,34L476,34L477,36L478,37L478,38L478,39L477,42L476,43L477,44L479,46L481,47L481,50L481,51L481,51L481,51L482,51L482,52L482,52L482,53L483,52L484,51L485,51L485,52L486,52L486,52L486,53L487,54L487,54L489,55L491,54L492,54L492,56L491,58L492,59L493,57L493,57L494,57L495,58L495,59L495,59L496,61L497,61L499,60L500,62L502,70L502,71L502,72L502,72L501,73L502,73L502,73L502,74L502,73L503,73L503,74L503,74L503,74L503,75L503,75L504,77L506,82L505,83L505,88L505,89L505,90L505,91L505,91L505,92L506,92L506,93L505,93L505,93L505,94L505,95L505,95L507,97L508,98L509,99L510,99L511,98L513,98L514,98L515,100L515,100L515,101L515,102L515,102L516,103L516,103L515,104L515,105L516,106L517,107L518,108L516,108L515,108L515,109L516,110L516,110L516,111L516,111L515,112L515,113L515,114L515,115L516,116L517,116L518,117L520,121L519,122L518,123L518,124L518,124L519,125L519,125L518,125L518,125L517,125L517,125L517,127L517,128L517,130L518,133L519,134L521,137L521,139L520,141L517,145L517,146L516,147L516,151L515,152L515,153L516,153L516,154L516,154L516,155L516,156L514,158L514,159L513,164L514,171L514,177L516,182L517,183L517,184L517,186L516,189L516,191L522,202L522,203L522,204L522,206L521,207L521,209L522,210L522,211L523,211L523,211L524,211L525,212L525,212L526,212L527,213L528,214L529,217L530,218L531,219L531,220L532,221L532,223L532,224L533,225L542,234L545,238L546,239L546,239L549,242L554,244L556,245L559,248L558,248L542,252L539,252L527,249L523,248L520,249L519,249L518,249L517,250L516,251L514,251L512,251L508,250L505,250L496,253L493,253L473,248L456,249L455,249L454,249L454,250L454,250L454,251L451,258L448,261L443,266L438,272L439,273L445,278L465,301L465,304L467,306L482,319L498,331L499,331L499,331L500,331L501,331L501,331L502,332L505,334L506,335L506,335L506,336L507,336L507,336L508,337L508,339L509,340L509,340L509,341L510,341L512,341L514,342L516,343L517,344L520,349L524,353L525,355L527,359L536,379L540,394L543,400L546,402L547,402L549,403L551,403L551,410L550,414L548,418L545,422L545,423L541,428L541,429L542,430L542,431L542,431L540,431L540,431L540,432L539,433L539,433L535,436L530,439L529,440L527,441L526,444L525,446L525,447L525,447L525,451L525,452L524,453L523,454L522,454L521,455L521,457L520,461L517,467L516,470L515,473L514,474L513,475L509,477L508,478L507,479L506,480L499,499L497,501L497,502L497,503L497,504L497,505L496,506L493,510L492,510L482,515L480,515L479,516L478,518L476,520L475,520L473,521L472,522L472,523L473,523L473,523L472,524L472,524L472,525L472,525L471,525L470,525L470,525L470,525L469,526L470,526L470,527L471,528L471,529L472,530L473,531L474,532L474,533L475,534L476,535L477,535L479,535L480,535L482,534L483,534L484,535L484,537L485,538L486,545L486,547L486,548L485,552L484,555L483,556L484,557L484,558L485,560L485,561L485,562L485,564L485,564L484,566L484,568L484,570L484,570L483,571L483,571L482,573L481,574L481,574L481,575L481,576L480,577L479,578L479,578L479,579L480,580L481,581L484,582L486,583L487,584L488,585L488,587L489,588L489,592L489,595L488,597L488,598L488,599L489,599L489,600L489,601L489,602L489,603L490,604L490,605L491,611L491,612L491,614L491,614L490,615L491,616L491,621L492,625L494,628L497,630L508,638L511,639L511,639L512,640L512,642L513,643L515,646L516,648L517,650L518,654L518,658L518,660L519,660L520,660L521,661L522,662L522,663L522,663L523,663L524,663L525,664L525,665L524,665L522,666L520,667L518,667L517,667L515,666L514,666L518,676L524,685L529,691L530,692L535,697L541,703L548,711L555,718L561,725L566,730L567,731L568,731L568,731L569,731L569,730L570,730L570,730L571,731L571,731L574,731L575,731L577,732L578,734L578,735L579,738L580,739L580,739L580,739L581,739L582,739L582,739L583,739L584,740L585,742L586,744L587,746L588,747L588,749L587,751L586,753L585,755L586,757L585,758L586,758L586,759L587,758L588,758L589,759L588,760L588,761L588,761L588,763L589,765L589,767L589,768L588,770L588,772L588,773L589,774L589,776L589,778L589,779L590,780L591,782L592,784L592,784L593,785L593,786L593,787L593,787L594,788L594,788L594,789L594,790L594,790L595,791L595,791L595,791L596,792L595,793L592,795L591,794L590,793L589,794L588,796L587,797L587,798L587,799L588,799L588,800L588,801L587,801L587,801L587,801L587,802L587,802L587,802L587,802L587,803L587,804L587,804L586,806L586,806L586,809L586,809L587,810L587,810L588,812L591,818L592,826L592,827L591,827L590,827L589,827L586,831L583,828L583,827L583,826L583,825L583,825L583,824L582,823L582,823L581,823L580,824L579,823L577,823L576,822L576,821L575,822L575,822L574,822L573,821L573,820L573,820L572,819L570,818L569,818L568,817L565,814L565,814L563,813L562,813L561,813L561,812L554,812L548,810L545,809L542,810L539,812L537,812L536,813L535,813L535,813L534,812L533,812L533,811L533,811L533,811L533,810L533,809L532,809L532,808L530,808L529,807L529,807L528,806L528,805L527,805L526,805L525,806L522,805L522,807L521,806L520,806L519,807L518,809L517,809L516,808L515,808L514,808L511,805L510,805L509,807L509,807L507,807L504,807L505,805L505,803L504,802L504,802L503,800L502,799L502,800L502,801L501,802L501,802L500,802L496,803L495,803L495,801L495,801L495,801L494,801L494,801L493,801L493,800L494,800L493,799L492,799L492,801L491,800L490,799L489,798L487,798L487,798L487,797L486,796L483,793L481,793L481,793L481,794L481,795L481,795L480,796L480,796L474,797L473,798L473,798L472,798L470,797L469,796L465,796L461,797L461,797L453,797L442,797L430,797L419,796L416,796L405,796L393,796L393,795L393,792L393,791L393,791L391,790L390,789L390,789L389,789L388,789L388,789L387,789L386,788L384,788L382,788L381,788L381,788L379,790L379,790L376,790L374,790L373,789L372,790L371,790L370,790L368,789L367,790L366,790L365,790L364,790L364,790L362,790L361,789L359,789L359,790L358,790L357,791L355,791L346,790L344,789L343,788L342,789L340,788L337,787L334,787L330,788L329,787L326,786L325,786L325,786L323,786L323,787L321,787L319,788L317,788L314,788L311,787L310,787L306,788L301,787L295,788L289,788L287,788L286,788L282,787L281,786L280,785L279,785L278,785L277,786L258,787L258,787L258,788L258,789L258,790L257,791L257,792L257,793L257,794L257,794L256,795Z"/><text class="far" x="120" y="300">Nigeria</text><text class="far" x="535" y="330">Chad</text><text class="far" x="500" y="720">C.A.R.</text><text x="418" y="303">Garoua</text><text x="164" y="684">Douala</text><text x="288" y="683">Yaoundé</text><text x="368" y="100">Kousseri</text><text x="213" y="527">Bafoussam area</text><circle cx="270" cy="677" r="4" fill="#495c66"/><a class="pin" data-p="thesis" href="#project-thesis" aria-label="Where heavy rain floods the Western Highlands"><circle class="hit" cx="193" cy="532" r="24"/><circle cx="193" cy="532" r="9"/></a><a class="pin" data-p="mincaf" href="#project-mincaf" aria-label="Where roads cross boundaries"><circle class="hit" cx="401" cy="297" r="24"/><circle cx="401" cy="297" r="9"/><circle class="hit" cx="389" cy="355" r="24"/><circle cx="389" cy="355" r="9"/></a><a class="pin" data-p="ingeo" href="#project-ingeo" aria-label="Drinking water for rural villages"><circle class="hit" cx="161" cy="590" r="24"/><circle cx="161" cy="590" r="9"/><circle class="hit" cx="448" cy="556" r="24"/><circle cx="448" cy="556" r="9"/><circle class="hit" cx="424" cy="626" r="24"/><circle cx="424" cy="626" r="9"/><circle class="hit" cx="481" cy="537" r="24"/><circle cx="481" cy="537" r="9"/></a><a class="pin" data-p="kribi" href="#project-kribi" aria-label="Bridges and culverts for a planned road"><circle class="hit" cx="145" cy="591" r="24"/><circle cx="145" cy="591" r="9"/></a><a class="pin" data-p="ngomez" href="#project-ngomez" aria-label="Dental clinics in Douala"><circle class="hit" cx="145" cy="664" r="24"/><circle cx="145" cy="664" r="9"/></a><a class="pin" data-p="tilde" href="#project-tilde" aria-label="A new road near the Chad border"><circle class="hit" cx="505" cy="104" r="24"/><circle cx="505" cy="104" r="9"/></a></svg></div>
+    <div class="rows" id="rows">
+      <a href="#project-thesis" data-p="thesis"><div class="ph"><img src="assets/flood-2025.jpg" loading="lazy" alt="" style="object-position:50% 42%"></div><div><h2>Where heavy rain floods the Western Highlands</h2><p class="meta">Thesis, ENSTP Yaoundé</p><p>Radar images and four measures of the terrain, combined into one flood map.</p></div></a>
+      <a href="#project-mincaf" data-p="mincaf"><div class="ph"><img src="assets/benoue.jpg" loading="lazy" alt="" style="object-position:30% 34%"></div><div><h2>Where roads cross boundaries in the North Region</h2><p class="meta">MINCAF, Garoua, 2024</p><p>Every crossing numbered, with coordinates for the field teams.</p></div></a>
+      <a href="#project-ingeo" data-p="ingeo"><div class="ph"><img src="assets/water-tower.jpg" loading="lazy" alt="" style="object-position:50% 30%"></div><div><h2>Drinking water for rural villages</h2><p class="meta">INGEO, 2024, African Development Bank project</p><p>Survey plans for water sources, pipes and towers, with a team of 10 surveyors.</p></div></a>
+      <a href="#project-kribi" data-p="kribi"><div class="ph"><img src="assets/watersheds-wide.jpg" loading="lazy" alt="" style="object-position:22% 50%"></div><div><h2>Bridges and culverts for a planned road</h2><p class="meta">Road project, Cameroon</p><p>24 watersheds drawn from elevation data, with a point where each crossing is needed.</p></div></a>
+      <a href="#project-tilde" data-p="tilde"><div class="ph"><img src="assets/tilde-kousseri.jpg" loading="lazy" alt=""></div><div><h2>A new road near the Chad border</h2><p class="meta">Tilde to Kousseri, Far North Region, 2024</p><p>Water crossings found from the office, then checked by the field team.</p></div></a>
+      <a href="#project-ngomez" data-p="ngomez"><div class="ph"><img src="assets/dental-makepe.jpg" loading="lazy" alt="" style="object-position:30% 40%"></div><div><h2>Is this dental clinic too close to the next one?</h2><p class="meta">NGOMEZ Engineering, Douala, 2023 to 2024</p><p>Distances between clinics, straight and by road, for the national order of dentists.</p></div></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- LAB -->
+<div class="view" id="v-lab">
+  <div class="deep headband"><div class="wrap"><h1>IT lab</h1><p>A small Windows domain in VirtualBox, set up like a school. I use it to practise what a help desk does: create accounts, give access, unlock a user, reset a password.</p></div></div>
+  <section><div class="wrap steps">
+    <div class="step"><time datetime="2026-11-26">Nov 26</time><div><h2>The server becomes a domain controller</h2><p>Windows Server 2025 now runs the domain homelab.local, with Active Directory and DNS.</p></div></div>
+    <div class="step"><time datetime="2026-11-30">Nov 30</time><div><h2>Accounts and groups</h2><p>Staff and students have their own folders in Active Directory. Each account goes in a group, and access is given to the group, never to one person.</p></div><div class="shots"><button class="map" data-full="assets/lab-groups.png" data-cap="Staff and student groups in Active Directory"><img class="frame" src="assets/lab-groups.png" width="754" height="530" loading="lazy" alt="Active Directory window with a School folder holding Staff, Students and Groups"></button></div></div>
+    <div class="step"><time datetime="2026-12-02">Dec 2</time><div><h2>A folder only staff can open</h2><p>I set the permissions on the folder and on the share, then checked the access of a staff account and a student account.</p></div><div class="shots"><button class="map" data-full="assets/lab-permissions.png" data-cap="Permissions on the StaffOnly folder"><img class="frame" src="assets/lab-permissions.png" width="762" height="537" loading="lazy" alt="Security settings of the StaffOnly folder"></button></div></div>
+    <div class="step"><time datetime="2026-12-22">Dec 22</time><div><h2>Password rules, then a lockout test</h2><p>Passwords need 12 characters or more. After 5 wrong tries the account locks for 10 minutes. I typed five wrong passwords for a student, saw the lock, then unlocked the account.</p></div><div class="shots">
+      <figure><button class="map" data-full="assets/lab-password.png" data-cap="Password policy for the domain"><img class="frame" src="assets/lab-password.png" width="770" height="553" loading="lazy" alt="Group Policy editor with minimum password length set to 12 characters"></button><figcaption>Password policy for the whole domain</figcaption></figure>
+      <figure><button class="map" data-full="assets/lab-locked.png" data-cap="Five wrong passwords, then the account is locked"><img class="frame" src="assets/lab-locked.png" width="1030" height="706" loading="lazy" alt="Command window: five failed logins, then the account is locked out"></button><figcaption>The last try: the account is locked</figcaption></figure></div></div>
+    <div class="step"><span class="when">Next</span><div><h2>A student computer</h2><p>A Windows 11 machine on the same network, joined to the domain, where the student signs in with the school account.</p></div></div>
+  </div></section>
+  <section class="mist"><div class="wrap split top"><h2>Network labs at UFV</h2><p>For my networking course I build small networks in Cisco Packet Tracer: IP addressing, switches, and connecting a router to a LAN.</p></div></section>
+</div>
+
+<!-- WEB -->
+<div class="view" id="v-web">
+  <div class="deep headband"><div class="wrap"><h1>Web design and programming</h1><p>A demo shop, my course projects, and this portfolio.</p></div></div>
+  <section><div class="wrap split flip">
+    <a href="https://aurore-catalogue.pages.dev/" target="_blank" rel="noopener"><img class="frame" src="assets/aurore-home.jpg" alt="Home page of the Aurore watch catalogue"></a>
+    <div><h2>Aurore, a watch catalogue</h2><p>Product cards, search, filters, a cart, favourites and customer service pages. The whole site switches between French and English. The customer sends the order on WhatsApp.</p><p>It is a demo, so nothing is for sale.</p><div class="btns"><a class="btn solid" href="https://aurore-catalogue.pages.dev/" target="_blank" rel="noopener">Open the demo</a></div></div>
+  </div>
+  <div class="wrap maps" style="margin-top:clamp(28px,3vw,48px)">
+    <figure><button class="map" data-full="assets/aurore-catalogue.jpg" data-cap="Aurore, the catalogue"><img class="frame" src="assets/aurore-catalogue.jpg" loading="lazy" alt="Product cards in the Aurore catalogue"></button><figcaption>The catalogue. Prices are hidden in these pictures.</figcaption></figure>
+    <figure><button class="map" data-full="assets/aurore-commande.jpg" data-cap="Aurore, ordering on WhatsApp"><img class="frame" src="assets/aurore-commande.jpg" loading="lazy" alt="How an order works on Aurore"></button><figcaption>How an order works</figcaption></figure>
+  </div></section>
+  <section class="mist"><div class="wrap">
+    <h2 style="margin-bottom:28px">Course projects at UFV</h2>
+    <div class="three">
+      <div><h3>Restaurant website</h3><p>Pages for a restaurant, in HTML, CSS and JavaScript.</p></div>
+      <div><h3>AI department website</h3><p>A site with a database behind it: PHP and SQL, with jQuery on the pages.</p></div>
+      <div><h3>Checkers game</h3><p>A two-player game written in Java.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap split top"><h2>This portfolio</h2><div><p>One HTML file with CSS and JavaScript, no framework, published with GitHub Pages. The map layers on the home page, the map of Cameroon and the 2020 to 2025 slider all run in your browser.</p><p class="more"><a href="https://github.com/ArielDadji/Ariel_Portfolio" target="_blank" rel="noopener">See the code on GitHub</a></p></div></div></section>
+</div>
+
+<!-- SKILLS -->
+<div class="view" id="v-skills">
+  <div class="deep headband"><div class="wrap"><h1>Skills, and where I used them</h1><p>The links go to the project where I used each one.</p>
+    <div class="pick" id="pick" role="group" aria-label="Show skills for"><button data-g="all" aria-pressed="true">All</button><button data-g="web">Web</button><button data-g="data">Data</button><button data-g="maps">Maps</button><button data-g="it">IT</button></div></div></div>
+  <div class="wrap" id="groups">
+    <div class="group" data-g="web"><div><h2>Web programming</h2></div><table>
+      <tr><th>HTML and CSS</th><td><a href="#web">Aurore, course sites, this portfolio</a></td></tr>
+      <tr><th>JavaScript</th><td>Search, filters and cart on <a href="#project-aurore">Aurore</a>, map layers on the <a href="#home">home page</a></td></tr>
+      <tr><th>PHP and jQuery</th><td><a href="#web">AI department website</a>, UFV</td></tr>
+      <tr><th>Java</th><td><a href="#web">Checkers game</a>, UFV</td></tr>
+      <tr><th>Publishing</th><td>GitHub Pages and Cloudflare Pages</td></tr></table></div>
+    <div class="group" data-g="web"><div><h2>Web design</h2></div><table>
+      <tr><th>Pages for phone and computer</th><td><a href="#web">Aurore and this portfolio</a></td></tr>
+      <tr><th>Online shop pages</th><td>Product cards, cart and order steps on <a href="#project-aurore">Aurore</a></td></tr>
+      <tr><th>Sites in two languages</th><td>French and English on <a href="#project-aurore">Aurore</a></td></tr>
+      <tr><th>Image editing</th><td>Adobe Photoshop</td></tr></table></div>
+    <div class="group" data-g="data"><div><h2>Data</h2></div><table>
+      <tr><th>SQL databases</th><td>UFV courses and the <a href="#web">AI department website</a></td></tr>
+      <tr><th>Excel</th><td>Weights of the flood model, <a href="#project-thesis">thesis</a></td></tr>
+      <tr><th>Satellite and elevation data</th><td>Sentinel-1 in the <a href="#project-thesis">thesis</a>, SRTM in the <a href="#project-kribi">road projects</a></td></tr>
+      <tr><th>Open data</th><td>OpenStreetMap roads in the <a href="#project-ngomez">dental clinic study</a></td></tr>
+      <tr><th>Combining sources</th><td>Roads, boundaries, GNSS points and population for <a href="#project-mincaf">MINCAF</a></td></tr></table></div>
+    <div class="group" data-g="maps"><div><h2>Maps and GIS</h2></div><table>
+      <tr><th>ArcGIS Pro, ArcGIS Online</th><td><a href="#project-thesis">Thesis</a>, <a href="#project-mincaf">MINCAF maps</a>, <a href="#project-kribi">road projects</a></td></tr>
+      <tr><th>QGIS</th><td><a href="#project-ingeo">Water networks</a>, <a href="#project-ngomez">dental clinics</a></td></tr>
+      <tr><th>Global Mapper</th><td><a href="#project-mincaf">MINCAF maps</a>, <a href="#project-ingeo">water networks</a></td></tr>
+      <tr><th>ESA SNAP</th><td>Radar images, <a href="#project-thesis">thesis</a></td></tr>
+      <tr><th>Agisoft Metashape, Google Earth Engine</th><td>Photogrammetry and satellite images</td></tr></table></div>
+    <div class="group" data-g="maps"><div><h2>Surveying</h2></div><table>
+      <tr><th>Topographic and cadastral surveys</th><td><a href="#project-ingeo">Water networks</a> and private clients, 2022 to 2024</td></tr>
+      <tr><th>GNSS and total station</th><td>Field work in Cameroon</td></tr>
+      <tr><th>AutoCAD</th><td>Survey plans</td></tr>
+      <tr><th>Leading a team</th><td>10 surveyors on the <a href="#project-ingeo">water project</a></td></tr></table></div>
+    <div class="group" data-g="it"><div><h2>IT support</h2></div><table>
+      <tr><th>Windows Server 2025, Active Directory</th><td><a href="#lab">Home lab</a></td></tr>
+      <tr><th>Accounts, groups, permissions</th><td><a href="#lab">Home lab</a>, Nov 30 and Dec 2</td></tr>
+      <tr><th>Group Policy</th><td>Password and lockout rules, <a href="#lab">Dec 22</a></td></tr>
+      <tr><th>Networking</th><td>IP addressing, switches and routers in Cisco Packet Tracer, UFV</td></tr>
+      <tr><th>VirtualBox</th><td><a href="#lab">Home lab</a></td></tr></table></div>
+    <div class="group" data-g="all-only"><div><h2>Languages</h2></div><table><tr><th>English and French</th><td>Both used for study and work</td></tr></table></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about">
+  <div class="deep headband"><div class="wrap"><h1>About me</h1><p>I'm from Cameroon. I studied surveying and land registry in Yaoundé, and I moved to British Columbia in 2025 to add computing to it.</p></div></div>
+  <section><div class="wrap group" style="border:0;padding-block:0"><div><h2>Studies</h2></div><table class="facts">
+    <tr><th>2025 to now</th><td><b>Computer Information Systems</b>, University of the Fraser Valley, Abbotsford. Certificate completed in 2026, diploma in progress.</td></tr>
+    <tr><th>2019 to 2024</th><td><b>Engineering studies in Surveying and Land Registry</b>, National Advanced School of Public Works (ENSTP), Yaoundé. Thesis defended in November 2025.</td></tr></table></div></section>
+  <section class="mist"><div class="wrap group" style="border:0;padding-block:0"><div><h2>Work in mapping</h2></div><table class="facts">
+    <tr><th>Dec 2024</th><td><b>Cartographer</b>, SEMINA Company, Yaoundé. Maps of cocoa plantations.</td></tr>
+    <tr><th>Apr to Sep 2024</th><td><b>Surveyor</b>, INGEO, Yaoundé. <a href="#project-ingeo">Drinking water project</a>.</td></tr>
+    <tr><th>Feb to Oct 2024</th><td><b>Land surveying technician</b>, MINCAF, Garoua. <a href="#project-mincaf">Road and boundary maps</a>.</td></tr>
+    <tr><th>2023 to 2024</th><td><b>GIS mapping</b>, NGOMEZ Engineering, Douala. <a href="#project-ngomez">Dental clinic studies</a>.</td></tr>
+    <tr><th>2022 to 2024</th><td><b>Land surveyor</b> for private clients, Yaoundé.</td></tr></table></div></section>
+  <section><div class="wrap split top"><h2>What I'm looking for</h2><div><p>GIS, surveying, web or IT support work in the Fraser Valley. I can also move elsewhere in Canada. I work in English and French.</p><p class="more"><a href="#contact">Write to me</a></p></div></div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact"><div class="deep contact"><div class="wrap">
+  <h1>Write to me</h1>
+  <a class="mail" href="mailto:arielnzetam@gmail.com">arielnzetam@gmail.com</a>
+  <dl><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ariel-laurier-dadji-nzetam-94a20b1a9" target="_blank" rel="noopener">Ariel Laurier Dadji Nzetam</a></dd><dt>GitHub</dt><dd><a href="https://github.com/ArielDadji" target="_blank" rel="noopener">ArielDadji</a></dd><dt>Based in</dt><dd>Abbotsford, BC, Canada</dd></dl>
+</div></div></div>
+
+<!-- PROJECT PAGE -->
+<div class="view" id="v-project"></div>
 </main>
 
-<main id="detail" tabindex="-1"><div class="wrap" id="dbody"></div></main>
+<footer><div class="wrap"><span>Ariel Laurier Dadji Nzetam, Abbotsford, BC</span><a href="mailto:arielnzetam@gmail.com">arielnzetam@gmail.com</a></div></footer>
 
-<dialog id="viewer" aria-label="Map viewer"><div class="vtop"><p id="vcap"></p><button type="button" id="vclose">Close</button></div><img id="vimg" src="data:," alt=""></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="vtop"><p id="vcap"></p><button type="button" id="vclose">Close</button></div><img id="vimg" src="data:," alt=""></dialog>
 
 <script>
-// One entry per project. m = [file, width, height, caption, "wide"]
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Projects. m = [file, width, height, caption, "wide"]
 const P={
-thesis:{t:"Where heavy rain floods the Western Highlands",w:"Thesis, ENSTP Yaoundé. Supervised by Dr. Georges K. Kome and Dr. Makomra Valentin",b:`
-<p>The area is mountainous, between 1,000 and 2,500 m, with 1,000 to 2,000 mm of rain a year. I wanted to know if terrain alone can point to the places that flood.</p>
-<p class="used">Used: ArcGIS Pro, ESA SNAP, Excel, Sentinel-1 data</p>`,s:[
-["The study area","",[["study-area",1400,989,"The divisions of the study area","wide"]]],
-["How I did it",`<ol><li>Prepared the Sentinel-1 radar data in ESA SNAP to get elevation models.</li><li>Calculated wetness, stream power, slope and drainage density in ArcGIS Pro.</li><li>Gave each one a weight with the AHP method, in Excel.</li><li>Combined them with a weighted overlay to get the final map.</li></ol>`,[["arcgis-overlay",1400,741,"Working on the elevation model in ArcGIS Pro","wide"]]],
+thesis:{t:"Where heavy rain floods the Western Highlands",i:{Where:"West and North-West Cameroon",For:"Thesis, ENSTP Yaoundé",Supervisors:"Dr. Georges K. Kome, Dr. Makomra Valentin",Tools:"ArcGIS Pro, ESA SNAP, Excel"},b:`
+<p>Bamenda, Bafoussam and Santchou flood again and again. The area is mountainous, between 1,000 and 2,500 m, with 1,000 to 2,000 mm of rain a year. I wanted to know if the terrain alone can point to the places that flood.</p>`,s:[
+["2020 and 2025","<p>Drag the line to compare. Green is low, yellow is moderate, red is high.</p>","CMP","<h3>How I did it</h3><ol><li>Prepared the Sentinel-1 radar data in ESA SNAP to get elevation models.</li><li>Calculated wetness, stream power, slope and drainage density in ArcGIS Pro.</li><li>Gave each one a weight with the AHP method, in Excel.</li><li>Combined them with a weighted overlay to get the final map.</li></ol>"],
+["In ArcGIS Pro","",[["arcgis-overlay",1400,741,"Working on the elevation model in ArcGIS Pro","wide"]]],
 ["The four terrain maps, 2020","",[["wetness-index",940,1330,"Topographic wetness index: where water gathers"],["stream-power",927,1310,"Stream power index: the force of running water"],["slope",850,1203,"Slope"],["drainage-density",885,1252,"Drainage density"]]],
-["The result","<p>Green is low, yellow is moderate, red is high.</p>",[["flood-2020",974,1378,"Flood susceptibility, 2020"],["flood-2025",1500,2121,"Flood susceptibility, 2025"]]]]},
-mincaf:{t:"Where roads cross boundaries in the North Region",w:"MINCAF, Regional Delegation of the Cadastre, Garoua, 2024",b:`
-<p>I collected the road network, the administrative boundaries, GNSS reference points and population data, then put them together in Global Mapper and ArcGIS. The Regional Delegate approved the maps.</p>
-<p class="used">Used: Global Mapper, ArcGIS Pro, GNSS points</p>`,s:[
+["The printed maps","",[["flood-2020",974,1378,"Flood susceptibility, 2020"],["flood-2025",1500,2121,"Flood susceptibility, 2025"],["study-area",1400,989,"The divisions of the study area","wide"]]]]},
+mincaf:{t:"Where roads cross boundaries in the North Region",i:{Where:"Garoua, North Region",When:"2024",For:"MINCAF, Regional Delegation of the Cadastre",Tools:"Global Mapper, ArcGIS Pro, GNSS points"},b:`
+<p>The land registry needed every point where a road crosses a department or subdivision boundary, so that field teams could go and place markers.</p>
+<p>I collected the road network, the boundaries, GNSS reference points and population data, and put them together. The Regional Delegate approved the maps.</p>`,s:[
 ["Department maps","<p>All roads, from main roads to tracks, with a number at each crossing.</p>",[["benoue",989,1400,"Bénoué department"],["faro",989,1400,"Faro department"]]],
 ["Subdivision maps","<p>These have a table with the X and Y of each crossing, so a field team can go straight to the point.</p>",[["pitoa",989,1400,"Pitoa, in Bénoué"],["beka",990,1400,"Béka, in Faro"]]]]},
-ingeo:{t:"Drinking water for rural villages",w:"INGEO with INTEGC, April to September 2024, African Development Bank project P-CN-ED0-008",b:`
+ingeo:{t:"Drinking water for rural villages",i:{Where:"Littoral and East Regions",When:"April to September 2024",For:"INGEO with INTEGC, African Development Bank project P-CN-ED0-008",Tools:"QGIS, Global Mapper, topographic surveys"},b:`
 <p>The project covered preliminary plans for 350 small water networks and detailed plans for 300. I supervised a team of 10 surveyors.</p>
-<p>We received the routes, defined the work zones with elevation data and QGIS buffers, and marked the houses near each route so the works would not touch them.</p>
-<p class="used">Used: QGIS, Global Mapper, topographic surveys</p>`,s:[
-["Network plans","<p>One sheet per village, with pipes, water sources, roads and site limits. The lines are thin, so open a plan and click it to zoom.</p>",[["njinjo",1600,2265,"Njinjo I, Melong, Littoral, 1/3500"],["bongo",1600,1130,"Bongo, Betare Oya, East, 1/7500"],["bazzoma",1600,1131,"Bazzoma, Mandjou, East, 1/5750"]]],
-["Site plans","<p>Corner points with X, Y and Z, contour lines and surface area.</p>",[["mborguene",1600,2261,"Water source, Mborguene, Garoua-Boulai, 6 ha 44 a"],["water-tower",1488,2105,"Water tower, Bazzoma, Mandjou, 500 m²"]]]]},
-ngomez:{t:"Is this dental clinic too close to the next one?",w:"NGOMEZ Engineering, Douala, 2023 to 2024, for the national order of dentists (ONCDC)",b:`
-<p>A dentist who wants to open a practice has to show that it is at least 500 m from the others. The order uses these maps to accept or refuse the application.</p>
-<p class="used">Used: QGIS, OpenStreetMap</p>`,s:[
-["The two studies","<p>Purple is the zone around the new practice, green the zones around the others. Red lines are straight distances, blue lines are distances by road.</p>",[["dental-makepe",1600,1131,"Smilers clinic, Makepe, Douala V, April 2024","wide"],["dental-akwa",1600,1131,"Dr. Kenne Diane's clinic, Akwa, Douala I, November 2023","wide"]]]]},
-tilde:{t:"A new road near the Chad border",w:"Tilde to Kousseri, Logone-et-Chari, Far North Region, 2024",b:`
-<p>The road runs close to Chad and Nigeria, in flat country where water is the main problem. I took the streams, the flow and the watersheds from a terrain model and listed every place where water meets the road.</p>
-<p>Each point had coordinates. The field team checked them one by one and chose a bridge, a culvert or a pipe.</p>
-<p class="used">Used: ArcGIS Pro, SRTM data</p>`,s:[
-["The route","",[["tilde-kousseri",1600,1131,"The planned road, in red","wide"]]]]},
-kribi:{t:"Bridges and culverts for a planned road",w:"Road project, Cameroon",b:`
-<p>I drew the streams from SRTM data and sorted them by size, then outlined the 24 watersheds that drain across the road. For each one, I checked if the existing structure was enough or if a new one was needed.</p>
-<p class="used">Used: ArcGIS Pro, SRTM data</p>`,s:[
+<p>We received the routes, defined the work zones with elevation data and QGIS buffers, and marked the houses near each route so the works would not touch them.</p>`,s:[
+["Site plans","<p>Corner points with X, Y and Z, contour lines and surface area.</p>",[["mborguene",1600,2261,"Water source, Mborguene, Garoua-Boulai, 6 ha 44 a"],["water-tower",1488,2105,"Water tower, Bazzoma, Mandjou, 500 m²"]]],
+["Network plans","<p>One sheet per village, with pipes, water sources, roads and site limits. The lines are thin: open a plan and click it to zoom.</p>",[["njinjo",1600,2265,"Njinjo I, Melong, Littoral, 1/3500"],["bongo",1600,1130,"Bongo, Betare Oya, East, 1/7500"],["bazzoma",1600,1131,"Bazzoma, Mandjou, East, 1/5750"]]]]},
+kribi:{t:"Bridges and culverts for a planned road",i:{Where:"Cameroon",For:"Road project",Tools:"ArcGIS Pro, SRTM data"},b:`
+<p>I drew the streams from SRTM data and sorted them by size, then outlined the 24 watersheds that drain across the road. For each one, I checked if the existing structure was enough or if a new one was needed.</p>`,s:[
 ["The map","<p>Green points are the crossings I proposed. The other points are structures that already exist.</p>",[["watersheds",1530,1006,"Watersheds BV1 to BV24, streams and road","wide"]]]]},
-aurore:{t:"Aurore, a watch catalogue",w:"Demo site, 2026",b:`
-<p>I made it to practise a full shop: product cards, search, cart, favourites, customer service pages, in French and English. A customer sends the order on WhatsApp, then we would meet in a public place in Yaoundé to hand over the watch.</p>
-<p>It is a demo. Nothing is for sale, and the prices are hidden in these pictures. <a href="https://aurore-catalogue.pages.dev/" target="_blank" rel="noopener">Open the demo</a></p>`,s:[
-["Screens","",[["aurore-home",0,0,"Home page","wide"],["aurore-catalogue",0,0,"Catalogue","wide"],["aurore-commande",0,0,"Ordering on WhatsApp","wide"]]]]}
+tilde:{t:"A new road near the Chad border",i:{Where:"Tilde to Kousseri, Far North Region",When:"2024",For:"Road project",Tools:"ArcGIS Pro, SRTM data"},b:`
+<p>The road runs close to Chad and Nigeria, in flat country where water is the main problem. I took the streams, the flow and the watersheds from a terrain model and listed every place where water meets the road.</p>
+<p>Each point had coordinates. The field team checked them one by one and chose a bridge, a culvert or a pipe.</p>`,s:[
+["The route","",[["tilde-kousseri",1600,1131,"The planned road, in red","wide"]]]]},
+ngomez:{t:"Is this dental clinic too close to the next one?",i:{Where:"Douala",When:"2023 to 2024",For:"NGOMEZ Engineering, for the national order of dentists (ONCDC)",Tools:"QGIS, OpenStreetMap"},b:`
+<p>A dentist who wants to open a practice in Cameroon has to show that it is at least 500 m from the others. The order uses these maps to accept or refuse the application.</p>`,s:[
+["The two studies","<p>Purple is the zone around the new practice, green the zones around the others. Red lines are straight distances, blue lines are distances by road.</p>",[["dental-makepe",1600,1131,"Smilers clinic, Makepe, Douala V, April 2024","wide"],["dental-akwa",1600,1131,"Dr. Kenne Diane's clinic, Akwa, Douala I, November 2023","wide"]]]]}
 };
-const $=i=>document.getElementById(i);
-function fig(m){
-  const f=`assets/${m[0]}.jpg`,s=m[1]?` width="${m[1]}" height="${m[2]}"`:"";
-  return `<figure class="${m[4]||""}"><button class="map" data-full="${f}" data-cap="${m[3]}"><img class="sheet" src="${f}"${s} loading="lazy" alt="${m[3]}"></button><figcaption>${m[3]}</figcaption></figure>`;
+const order=Object.keys(P);
+const fig=m=>`<figure class="${m[4]||""}"><button class="map" data-full="assets/${m[0]}.jpg" data-cap="${m[3]}"><img class="frame" src="assets/${m[0]}.jpg" width="${m[1]}" height="${m[2]}" loading="lazy" alt="${m[3]}"></button><figcaption>${m[3]}</figcaption></figure>`;
+const cmp=`<div class="cmp" id="cmp"><img src="assets/layer-flood20.webp" alt="Flood susceptibility in 2020"><img class="b" src="assets/layer-flood.webp" alt="Flood susceptibility in 2025"><span>2020</span><span>2025</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Compare 2020 and 2025"></div>`;
+function project(id){
+  const p=P[id],n=order[(order.indexOf(id)+1)%order.length];
+  $("v-project").innerHTML=`<div class="deep headband"><div class="wrap"><a class="crumb" href="#projects">All maps</a><h1>${p.t}</h1><dl class="info">${Object.entries(p.i).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div></div>
+  <div class="body"><div class="wrap">${p.b}${p.s.map(x=>`<h2>${x[0]}</h2>${x[1]}${x[2]==="CMP"?`<div class="duo">${cmp}<div>${x[3]}</div></div>`:`<div class="maps">${x[2].map(fig).join("")}</div>`}`).join("")}</div></div>
+  <div class="next"><div class="wrap"><a href="#project-${n}"><span>Next map</span><b>${P[n].t}</b></a></div></div>`;
 }
-let back=0;
-function route(){
-  const h=location.hash.slice(1),id=h.startsWith("project-")?h.slice(8):"",p=P[id];
-  const was=document.body.classList.contains("is-detail");
-  document.body.classList.toggle("is-detail",!!p);
-  if(p){
-    if(!was)back=lastY;
-    $("dbody").innerHTML=`<p><a href="#projects" id="goback">Back to the maps</a></p><h1>${p.t}</h1><p class="where">${p.w}</p>${p.b}`+
-      p.s.map(x=>`<h2>${x[0]}</h2>${x[1]}<div class="maps">${x[2].map(fig).join("")}</div>`).join("");
-    document.title=p.t+", Ariel Dadji";
-    scrollTo({top:0,behavior:"instant"});$("detail").focus({preventScroll:true});
-  }else{
-    document.title="Ariel Dadji, maps, surveys and IT labs";
-    // old links to the lab projects still land in the right place
-    const to={"project-adlab":"lab","project-netlab":"lab","project-portfolio":"home"}[h]||h;
-    if(was&&(to==="projects"))scrollTo({top:back,behavior:"instant"});
-    else if(to==="home"||!to)scrollTo({top:0,behavior:was?"instant":"smooth"});
-    else if($(to))$(to).scrollIntoView({behavior:was?"instant":"smooth"});
-  }
-}
-let lastY=0;
-addEventListener("scroll",()=>{if(!document.body.classList.contains("is-detail"))lastY=scrollY},{passive:true});
-addEventListener("hashchange",route);
-if(location.hash)route();
 
+// Each address opens its own page
+const titles={home:"Ariel Dadji, GIS, web and IT portfolio",projects:"Maps and surveys",lab:"IT lab",web:"Web design and programming",skills:"Skills",about:"About",contact:"Contact"};
+const old={"project-aurore":"web","project-portfolio":"web","project-adlab":"lab","project-netlab":"lab"};
+const seen={};let cur="";
+function show(h){
+  h=old[h]||h||"home";
+  const id=h.startsWith("project-")?h.slice(8):"";
+  if(id&&!P[id]||!id&&!titles[h])h="home";
+  const isP=h.startsWith("project-");
+  if(isP)project(id);
+  all(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+(isP?"project":h)));
+  all("#nav a").forEach(a=>a.getAttribute("href")==="#"+(isP?"projects":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.body.classList.toggle("at-contact",h==="contact");
+  document.title=isP?P[id].t+", Ariel Dadji":h==="home"?titles.home:titles[h]+", Ariel Dadji";
+  cur=h;
+}
+let popped=false;
+addEventListener("popstate",()=>popped=true);
+document.addEventListener("click",e=>{if(e.target.closest("a"))popped=false},true);
+history.scrollRestoration="manual";
+function go(){
+  const h=location.hash.slice(1);
+  if(h==="main"){$("main").focus();return}
+  if((old[h]||h||"home")===cur)return;
+  const from=cur,y=popped?seen[old[h]||h||"home"]||0:0;
+  const f=()=>{show(h);scrollTo({top:y,behavior:"instant"})};
+  menu(false);
+  if(from&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(f);else f();
+  if(from)$("main").focus({preventScroll:true});
+}
+addEventListener("scroll",()=>{seen[cur]=scrollY},{passive:true});
+addEventListener("hashchange",go);
+// a click on the page already open goes back to its top
+$("top").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.getAttribute("href")==="#"+cur){menu(false);scrollTo({top:0,behavior:"smooth"})}});
+function menu(o){$("top").classList.toggle("open",o);$("menu").setAttribute("aria-expanded",o)}
+$("menu").addEventListener("click",()=>menu(!$("top").classList.contains("open")));
+
+// Thesis layers
+const caps={slope:"<b>Slope.</b> Red is flat land, green is steep. Water stays on flat land.",wetness:"<b>Wetness.</b> Where water gathers. Red is the wettest.",power:"<b>Stream power.</b> The force of running water. Almost all the area is in the lowest class.",drainage:"<b>Drainage.</b> How close together the streams are. Red is the closest.",flood:"<b>The four layers together.</b> Green is low risk, yellow is moderate, red is high. <a href=\"#project-thesis\">Compare 2020 and 2025</a>"};
+function layer(l){
+  all("#stage img").forEach(i=>i.classList.toggle("on",i.dataset.l===l));
+  all("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  $("lcap").innerHTML=caps[l];
+}
+layer("flood");
+let timer;
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){clearTimeout(timer);layer(b.dataset.l)}});
+// on the first visit the layers build up once, then stop on the result
+addEventListener("load",()=>{
+  if(cur!=="home"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const q=["slope","wetness","power","drainage","flood"];let n=0;
+  const next=()=>{layer(q[n++]);if(n<q.length)timer=setTimeout(next,950)};timer=setTimeout(next,700);
+});
+
+// Map of Cameroon and list light up together
+const mark=(p,on)=>all(`[data-p="${p}"]`).forEach(x=>x.classList.toggle("on",on));
+["pointerover","focusin"].forEach(t=>$("v-projects").addEventListener(t,e=>{const x=e.target.closest("[data-p]");if(x){all("[data-p].on").forEach(y=>y.classList.remove("on"));mark(x.dataset.p,true)}}));
+$("v-projects").addEventListener("pointerout",e=>{const x=e.target.closest("[data-p]");if(x)mark(x.dataset.p,false)});
+
+// Skills filter
+$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;
+  all("#pick button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  all("#groups .group").forEach(x=>x.hidden=g!=="all"&&x.dataset.g!==g)});
+
+// Compare slider
+document.addEventListener("input",e=>{const c=e.target.closest(".cmp");if(c)c.style.setProperty("--x",e.target.value+"%")});
+
+// Image viewer
 const v=$("viewer"),vi=$("vimg");
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button.map");if(!b)return;
-  vi.classList.remove("big");vi.src=b.dataset.full;vi.alt=b.querySelector("img").alt;$("vcap").textContent=b.dataset.cap;v.showModal();v.scrollTo(0,0);
-});
-vi.addEventListener("click",e=>{
-  const r=vi.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  vi.classList.toggle("big");
-  if(vi.classList.contains("big"))v.scrollTo(x*vi.offsetWidth-innerWidth/2,y*vi.offsetHeight-innerHeight/2);
-});
+document.addEventListener("click",e=>{const b=e.target.closest("button.map");if(!b)return;
+  vi.classList.remove("big");vi.src=b.dataset.full;vi.alt=b.querySelector("img").alt;$("vcap").textContent=b.dataset.cap;v.showModal();v.scrollTo(0,0)});
+vi.addEventListener("click",e=>{const r=vi.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  vi.classList.toggle("big");if(vi.classList.contains("big"))v.scrollTo(x*vi.offsetWidth-innerWidth/2,y*vi.offsetHeight-innerHeight/2)});
 $("vclose").addEventListener("click",()=>v.close());
+
+go();
 </script>
 </body>
 </html>
